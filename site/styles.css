@@ -139,7 +139,7 @@ nav a:focus-visible {
 
 .button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #a2b94c;
+  outline: 3px solid var(--green);
   outline-offset: 4px;
 }
 
