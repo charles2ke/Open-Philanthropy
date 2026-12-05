@@ -13,6 +13,22 @@ python3 -m http.server 8000 --directory site
 
 Then open <http://localhost:8000>.
 
+## Heal
+
+Open Philanthropy is connected with [Heal](https://github.com/charles2ke/heal),
+a private, offline-ready companion for small, everyday acts of good. The
+website's **Heal** section links to each of Heal's feature sets:
+
+| Feature set | Link |
+|---|---|
+| For you | <https://charles2ke.github.io/heal/you.html> |
+| For each other | <https://charles2ke.github.io/heal/together.html> |
+| For everyone | <https://charles2ke.github.io/heal/world.html> |
+| Your impact | <https://charles2ke.github.io/heal/impact.html> |
+
+If Heal's pages are renamed or moved, update the links in
+[`site/index.html`](site/index.html) and this table.
+
 ## Publishing
 
 The website is automatically deployed to GitHub Pages when changes are pushed

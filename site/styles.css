@@ -288,6 +288,65 @@ a:focus-visible {
   font-size: 1.2rem;
 }
 
+.heal-section {
+  padding: 5rem clamp(1.25rem, 10vw, 9rem) 6rem;
+}
+
+.heal-grid {
+  display: grid;
+  max-width: 70rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.heal-card {
+  display: block;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.heal-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.heal-card h3 {
+  margin: 0 0 0.65rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.heal-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.heal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.5rem 0 0;
+}
+
+.text-link {
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-underline-offset: 0.25rem;
+}
+
 .about-section {
   max-width: 57rem;
   margin: 0 auto;
@@ -317,6 +376,12 @@ a:focus-visible {
   font-size: 0.85rem;
 }
 
+@media (max-width: 1100px) {
+  .heal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
   .hero {
     min-height: 0;
@@ -330,7 +395,8 @@ a:focus-visible {
     width: min(80vw, 24rem);
   }
 
-  .focus-grid {
+  .focus-grid,
+  .heal-grid {
     grid-template-columns: 1fr;
   }
 
@@ -346,8 +412,18 @@ a:focus-visible {
     padding-left: 1rem;
   }
 
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
   nav {
     gap: 1rem;
+  }
+
+  nav a,
+  .site-header .brand {
+    white-space: nowrap;
   }
 
   .brand {
