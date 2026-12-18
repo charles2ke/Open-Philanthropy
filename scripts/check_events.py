@@ -86,6 +86,8 @@ def check_link(url, timeout=15):
 
 def report(data, today, errors, ended, broken):
     events = data.get("events", []) if isinstance(data, dict) else []
+    if not isinstance(events, list):
+        events = []
     reviewed = data.get("lastReviewed", "unknown") if isinstance(data, dict) else "unknown"
     lines = [
         f"# Weekly events review — {today.isoformat()}",

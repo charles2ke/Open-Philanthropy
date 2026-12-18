@@ -71,6 +71,15 @@ class ValidateTests(unittest.TestCase):
                 self.assertTrue(any("missing id" in error for error in errors))
                 self.assertTrue(any("missing category" in error for error in errors))
 
+    def test_report_handles_non_list_events(self):
+        for value in (None, {}, "not a list", 42):
+            with self.subTest(value=value):
+                data = {"events": value}
+                errors = check_events.validate(data)
+                result = check_events.report(data, datetime.date(2026, 12, 18), errors, [], [])
+                self.assertIn("- Events listed: 0", result)
+                self.assertIn('events.json must be an object with an "events" list', result)
+
     def test_ended_events_uses_end_date(self):
         data = {
             "events": [
