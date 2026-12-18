@@ -52,6 +52,17 @@ class ValidateTests(unittest.TestCase):
         self.assertIn("range: end is before start", errors)
         self.assertIn("no-title: missing title", errors)
 
+    def test_rejects_dates_the_site_cannot_read(self):
+        data = {
+            "lastReviewed": "20261218",
+            "events": [make_event(start="20270110", end="2027-W02-1", added="2026-12-18T00:00")],
+        }
+        errors = check_events.validate(data)
+        self.assertIn('"lastReviewed" must be a YYYY-MM-DD date', errors)
+        self.assertIn("example-2027: start must be a YYYY-MM-DD date", errors)
+        self.assertIn("example-2027: end must be a YYYY-MM-DD date", errors)
+        self.assertIn("example-2027: added must be a YYYY-MM-DD date", errors)
+
     def test_ended_events_uses_end_date(self):
         data = {
             "events": [

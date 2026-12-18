@@ -9,6 +9,7 @@ status 1 if the data is invalid.
 import argparse
 import datetime
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -20,6 +21,8 @@ REQUIRED = ("id", "title", "category", "start", "location", "organizer", "descri
 
 
 def parse_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError(f"expected a YYYY-MM-DD date, got {value!r}")
     return datetime.date.fromisoformat(value)
 
 
