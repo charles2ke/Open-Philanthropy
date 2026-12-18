@@ -45,10 +45,11 @@ def validate(data):
         for field in REQUIRED:
             if not isinstance(event.get(field), str) or not event[field].strip():
                 errors.append(f"{name}: missing {field}")
-        if event.get("id") in seen:
-            errors.append(f"{name}: duplicate id")
-        seen.add(event.get("id"))
-        if event.get("category") and event["category"] not in CATEGORIES:
+        if isinstance(event.get("id"), str):
+            if event["id"] in seen:
+                errors.append(f"{name}: duplicate id")
+            seen.add(event["id"])
+        if isinstance(event.get("category"), str) and event["category"] and event["category"] not in CATEGORIES:
             errors.append(f"{name}: category must be one of {', '.join(sorted(CATEGORIES))}")
         if isinstance(event.get("url"), str) and not event["url"].startswith("https://"):
             errors.append(f"{name}: url must start with https://")

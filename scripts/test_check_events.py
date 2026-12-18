@@ -63,6 +63,14 @@ class ValidateTests(unittest.TestCase):
         self.assertIn("example-2027: end must be a YYYY-MM-DD date", errors)
         self.assertIn("example-2027: added must be a YYYY-MM-DD date", errors)
 
+    def test_rejects_non_string_ids_and_categories(self):
+        for value in ([], ["Volunteering"], {}, None, 42):
+            with self.subTest(value=value):
+                data = {"lastReviewed": "2026-12-18", "events": [make_event(id=value, category=value)]}
+                errors = check_events.validate(data)
+                self.assertTrue(any("missing id" in error for error in errors))
+                self.assertTrue(any("missing category" in error for error in errors))
+
     def test_ended_events_uses_end_date(self):
         data = {
             "events": [
