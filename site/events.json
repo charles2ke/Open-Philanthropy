@@ -1,0 +1,127 @@
+{
+  "lastReviewed": "2026-12-18",
+  "events": [
+    {
+      "id": "human-solidarity-day-2026",
+      "title": "International Day of Human Solidarity",
+      "category": "Nonprofit",
+      "start": "2026-12-20",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "A day to celebrate unity in diversity and to support initiatives that end poverty.",
+      "url": "https://www.un.org/en/observances/human-solidarity-day",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "mlk-day-of-service-2027",
+      "title": "MLK Day of Service",
+      "category": "Volunteering",
+      "start": "2027-01-18",
+      "location": "United States",
+      "organizer": "AmeriCorps",
+      "description": "Volunteer in your community to honour Dr. Martin Luther King Jr. — “a day on, not a day off”.",
+      "url": "https://americorps.gov/newsroom/events/mlk-day",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "social-justice-day-2027",
+      "title": "World Day of Social Justice",
+      "category": "Nonprofit",
+      "start": "2027-02-20",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "Support efforts to tackle poverty, exclusion, inequality and unemployment.",
+      "url": "https://www.un.org/en/observances/social-justice-day",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "global-volunteer-month-2027",
+      "title": "Global Volunteer Month",
+      "category": "Volunteering",
+      "start": "2027-04-01",
+      "end": "2027-04-30",
+      "location": "Worldwide",
+      "organizer": "Points of Light",
+      "description": "A month-long celebration of volunteers and an invitation to find a way to serve.",
+      "url": "https://www.pointsoflight.org/",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "earth-day-2027",
+      "title": "Earth Day",
+      "category": "Volunteering",
+      "start": "2027-04-22",
+      "location": "Worldwide",
+      "organizer": "EARTHDAY.ORG",
+      "description": "Join or organise a clean-up, tree planting or other local action for the planet.",
+      "url": "https://www.earthday.org/",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "mandela-day-2027",
+      "title": "Nelson Mandela International Day",
+      "category": "Volunteering",
+      "start": "2027-07-18",
+      "location": "Worldwide",
+      "organizer": "United Nations · Nelson Mandela Foundation",
+      "description": "Give 67 minutes of service to your community — one for each year Mandela served.",
+      "url": "https://www.un.org/en/observances/mandela-day",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "world-humanitarian-day-2027",
+      "title": "World Humanitarian Day",
+      "category": "Nonprofit",
+      "start": "2027-08-19",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "Honour humanitarian workers and support people affected by crises.",
+      "url": "https://www.un.org/en/observances/humanitarian-day",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "charity-day-2027",
+      "title": "International Day of Charity",
+      "category": "Philanthropy",
+      "start": "2027-09-05",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "Recognise the role of charity in easing humanitarian crises and human suffering.",
+      "url": "https://www.un.org/en/observances/charity-day",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "world-kindness-day-2027",
+      "title": "World Kindness Day",
+      "category": "Volunteering",
+      "start": "2027-11-13",
+      "location": "Worldwide",
+      "organizer": "World Kindness Movement",
+      "description": "Carry out an act of kindness, big or small, for someone in your community.",
+      "url": "https://www.theworldkindnessmovement.org/",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "giving-tuesday-2027",
+      "title": "GivingTuesday",
+      "category": "Philanthropy",
+      "start": "2027-11-30",
+      "location": "Worldwide",
+      "organizer": "GivingTuesday",
+      "description": "A global day of generosity: give, volunteer or support a cause you care about.",
+      "url": "https://www.givingtuesday.org/",
+      "added": "2026-12-18"
+    },
+    {
+      "id": "international-volunteer-day-2027",
+      "title": "International Volunteer Day",
+      "category": "Volunteering",
+      "start": "2027-12-05",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "Celebrate volunteers everywhere and the difference they make.",
+      "url": "https://www.un.org/en/observances/volunteer-day",
+      "added": "2026-12-18"
+    }
+  ]
+}

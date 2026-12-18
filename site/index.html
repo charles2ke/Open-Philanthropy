@@ -10,6 +10,7 @@
     <title>Open Philanthropy — Make room for good</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css">
+    <script src="./events.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -19,6 +20,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#focus">Our focus</a>
+        <a href="#events">Events</a>
         <a href="#heal">Heal</a>
         <a href="#about">About</a>
       </nav>
@@ -72,6 +74,22 @@
             <span class="card-symbol" aria-hidden="true">♡</span>
           </article>
         </div>
+      </section>
+
+      <section class="events-section" id="events" aria-labelledby="events-title">
+        <div class="section-heading">
+          <p class="eyebrow">Get involved</p>
+          <h2 id="events-title">Events around the world.</h2>
+          <p>
+            Nonprofit, philanthropy and volunteering days you can take part in,
+            wherever you are. <span class="badge badge-new" id="events-new-count" hidden></span>
+          </p>
+        </div>
+        <div class="events-alert" id="events-alert" role="status" hidden></div>
+        <div class="events-grid" id="events-list" aria-live="polite">
+          <p class="events-empty">Loading events…</p>
+        </div>
+        <p class="events-reviewed" id="events-reviewed">Events are checked and updated every week.</p>
       </section>
 
       <section class="heal-section" id="heal" aria-labelledby="heal-title">
