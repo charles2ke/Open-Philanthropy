@@ -66,7 +66,8 @@
 
   function calendarUrl(event) {
     var start = parseDate(event.start);
-    var end = new Date(parseDate(event.end || event.start).getTime() + DAY_MS);
+    var end = parseDate(event.end || event.start);
+    end.setDate(end.getDate() + 1);
     var lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
