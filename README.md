@@ -29,6 +29,33 @@ website's **Heal** section links to each of Heal's feature sets:
 If Heal's pages are renamed or moved, update the links in
 [`site/index.html`](site/index.html) and this table.
 
+## Events
+
+The website's **Events** section lists nonprofit, philanthropy and volunteering
+events from around the world. Events are stored in
+[`site/events.json`](site/events.json) and rendered by
+[`site/events.js`](site/events.js), which:
+
+- hides events that have ended,
+- highlights events added in the last 7 days with a **New** badge,
+- alerts visitors to events starting in the next 14 days (or happening now),
+- offers an **Add reminder** calendar file (`.ics`) with a reminder one day before.
+
+Each event needs `id`, `title`, `category` (`Nonprofit`, `Philanthropy` or
+`Volunteering`), `start` (and optionally `end`), `location`, `organizer`,
+`description`, an `https://` `url`, and `added` — the `YYYY-MM-DD` date the
+event was added.
+
+The [`check-events.yml`](.github/workflows/check-events.yml) workflow runs every
+Monday. It validates the data, lists ended events and unreachable links, and
+opens a **Weekly events review** issue. To review, add new events, remove or
+update ended ones, and set `lastReviewed` to today. To run the check locally:
+
+```sh
+python3 -m unittest discover -s scripts
+python3 scripts/check_events.py --check-links
+```
+
 ## Publishing
 
 The website is automatically deployed to GitHub Pages when changes are pushed

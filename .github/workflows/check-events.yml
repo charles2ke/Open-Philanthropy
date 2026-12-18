@@ -1,0 +1,45 @@
+name: Weekly events check
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  pull_request:
+    paths:
+      - site/events.json
+      - scripts/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4.2.2
+      - name: Run tests
+        id: tests
+        run: python3 -m unittest discover -s scripts
+      - name: Check events
+        if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
+        run: |
+          set +e
+          python3 scripts/check_events.py --check-links > events-report.md
+          status=$?
+          cat events-report.md >> "$GITHUB_STEP_SUMMARY"
+          cat events-report.md
+          exit $status
+      - name: Open weekly review issue
+        if: github.event_name != 'pull_request' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f events-report.md || exit 0
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Weekly events review: $(date -u +%Y-%m-%d)" \
+            --body-file events-report.md
