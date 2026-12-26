@@ -1,17 +1,6 @@
 {
-  "lastReviewed": "2026-12-18",
+  "lastReviewed": "2026-12-26",
   "events": [
-    {
-      "id": "human-solidarity-day-2026",
-      "title": "International Day of Human Solidarity",
-      "category": "Nonprofit",
-      "start": "2026-12-20",
-      "location": "Worldwide",
-      "organizer": "United Nations",
-      "description": "A day to celebrate unity in diversity and to support initiatives that end poverty.",
-      "url": "https://www.un.org/en/observances/human-solidarity-day",
-      "added": "2026-12-18"
-    },
     {
       "id": "mlk-day-of-service-2027",
       "title": "MLK Day of Service",
@@ -20,7 +9,7 @@
       "location": "United States",
       "organizer": "AmeriCorps",
       "description": "Volunteer in your community to honour Dr. Martin Luther King Jr. — “a day on, not a day off”.",
-      "url": "https://americorps.gov/newsroom/events/mlk-day",
+      "url": "https://americorps.gov/serve/volunteer/mlk-day",
       "added": "2026-12-18"
     },
     {
@@ -33,6 +22,17 @@
       "description": "Support efforts to tackle poverty, exclusion, inequality and unemployment.",
       "url": "https://www.un.org/en/observances/social-justice-day",
       "added": "2026-12-18"
+    },
+    {
+      "id": "world-ngo-day-2027",
+      "title": "World NGO Day",
+      "category": "Nonprofit",
+      "start": "2027-02-27",
+      "location": "Worldwide",
+      "organizer": "World NGO Day Global Council",
+      "description": "Recognise the founders, staff, volunteers and supporters of nonprofits and NGOs.",
+      "url": "https://worldngoday.org/",
+      "added": "2026-12-26"
     },
     {
       "id": "global-volunteer-month-2027",
@@ -58,6 +58,28 @@
       "added": "2026-12-18"
     },
     {
+      "id": "world-blood-donor-day-2027",
+      "title": "World Blood Donor Day",
+      "category": "Volunteering",
+      "start": "2027-06-14",
+      "location": "Worldwide",
+      "organizer": "World Health Organization",
+      "description": "Thank voluntary blood donors and find out how to give blood where you live.",
+      "url": "https://www.who.int/campaigns/world-blood-donor-day",
+      "added": "2026-12-26"
+    },
+    {
+      "id": "world-refugee-day-2027",
+      "title": "World Refugee Day",
+      "category": "Nonprofit",
+      "start": "2027-06-20",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "Honour refugees and support organisations helping people forced to flee their homes.",
+      "url": "https://www.un.org/en/observances/refugee-day",
+      "added": "2026-12-26"
+    },
+    {
       "id": "mandela-day-2027",
       "title": "Nelson Mandela International Day",
       "category": "Volunteering",
@@ -65,7 +87,7 @@
       "location": "Worldwide",
       "organizer": "United Nations · Nelson Mandela Foundation",
       "description": "Give 67 minutes of service to your community — one for each year Mandela served.",
-      "url": "https://www.un.org/en/observances/mandela-day",
+      "url": "https://www.un.org/en/observances/nelson-mandela-international-day",
       "added": "2026-12-18"
     },
     {
@@ -89,6 +111,17 @@
       "description": "Recognise the role of charity in easing humanitarian crises and human suffering.",
       "url": "https://www.un.org/en/observances/charity-day",
       "added": "2026-12-18"
+    },
+    {
+      "id": "poverty-eradication-day-2027",
+      "title": "International Day for the Eradication of Poverty",
+      "category": "Nonprofit",
+      "start": "2027-10-17",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "Stand with people living in poverty and support efforts to end it.",
+      "url": "https://www.un.org/en/observances/day-for-eradicating-poverty",
+      "added": "2026-12-26"
     },
     {
       "id": "world-kindness-day-2027",
@@ -122,6 +155,17 @@
       "description": "Celebrate volunteers everywhere and the difference they make.",
       "url": "https://www.un.org/en/observances/volunteer-day",
       "added": "2026-12-18"
+    },
+    {
+      "id": "human-solidarity-day-2027",
+      "title": "International Day of Human Solidarity",
+      "category": "Nonprofit",
+      "start": "2027-12-20",
+      "location": "Worldwide",
+      "organizer": "United Nations",
+      "description": "A day to celebrate unity in diversity and to support initiatives that end poverty.",
+      "url": "https://www.un.org/en/observances/human-solidarity-day",
+      "added": "2026-12-26"
     }
   ]
 }
