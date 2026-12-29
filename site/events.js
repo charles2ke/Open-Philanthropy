@@ -69,13 +69,22 @@
 
   function renderOrganisers(event, organisations) {
     var meta = element("p", "event-meta", event.location + " · " + Listings.t(event.mode) + " · ");
-    var listed = organisations.filter(function (organisation) {
-      return (event.organisations || []).indexOf(organisation.id) !== -1 && parseDate(organisation.expires) >= startOfToday();
-    });
-    if (!listed.length) meta.appendChild(document.createTextNode(event.organizer));
-    listed.forEach(function (organisation, index) {
+    var referenced = (event.organisations || []).map(function (id) {
+      return organisations.filter(function (organisation) {
+        return organisation.id === id;
+      })[0];
+    }).filter(Boolean);
+    if (!referenced.length) {
+      meta.appendChild(document.createTextNode(event.organizer));
+      return meta;
+    }
+    referenced.forEach(function (organisation, index) {
       if (index) meta.appendChild(document.createTextNode(" · "));
-      meta.appendChild(Listings.organisationLink(organisation));
+      if (parseDate(organisation.expires) >= startOfToday()) {
+        meta.appendChild(Listings.organisationLink(organisation));
+      } else {
+        meta.appendChild(document.createTextNode(organisation.name));
+      }
     });
     return meta;
   }

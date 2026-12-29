@@ -124,8 +124,7 @@ class Builder:
     def event(self, item):
         end = item.get("end") or item["start"]
         when = format_date(item["start"]) + (f" – {format_date(end)}" if end != item["start"] else "")
-        listed = [self.organisation(o) for o in item["organisations"] if o in self.listed]
-        organisers = " · ".join(listed or [escape(item["organizer"])])
+        organisers = " · ".join(self.organisation(o) for o in item["organisations"]) or escape(item["organizer"])
         reviewed = max(self.data["events"]["lastReviewed"], item["added"])
         return card(
             f"event-{item['id']}", item["title"], item["category"],

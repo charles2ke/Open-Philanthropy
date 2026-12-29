@@ -103,6 +103,39 @@ class CheckContentTests(unittest.TestCase):
                 ["guides.html: https://example.org/ (HTTP 404)"],
             )
 
+    def test_unicode_url_does_not_abort_multi_link_report(self):
+        class Response:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                pass
+
+        def open_url(request, timeout):
+            if "café" in request.full_url:
+                raise UnicodeEncodeError("ascii", "é", 0, 1, "ordinal not in range")
+            return Response()
+
+        links = {
+            "https://example.org/café": "opportunities.json: example",
+            "https://example.net/": "organisations.json: example",
+        }
+        self.data["projects"]["projects"][0]["donateUrl"] = "https://example.org/café"
+        self.assertEqual(check_content.validate(self.data), [])
+        with mock.patch.object(check_content.check_events.urllib.request, "urlopen", side_effect=open_url):
+            broken = check_content.broken_links(links)
+
+        self.assertEqual(len(broken), 1)
+        self.assertIn("opportunities.json: example: https://example.org/café", broken[0])
+        self.assertIn("ordinal not in range", broken[0])
+        report = check_content.report(self.data, TODAY, [], {}, broken)
+        self.assertIn("Links that could not be reached", report)
+        self.assertIn("https://example.org/café", report)
+        self.assertIn("ordinal not in range", report)
+        self.assertNotIn("https://example.net/", report)
+
     def test_pages_use_known_taxonomy_skills(self):
         taxonomy = check_content.load()["taxonomy"]
         known = {skill["id"] for skill in taxonomy["skills"]}

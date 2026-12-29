@@ -118,7 +118,7 @@ var Listings = (function () {
    * (YYYY-MM-DD, so they can be compared as text).
    */
   function matches(item, filters) {
-    var text = normalise(item.text);
+    var text = normalise([item.text, item.mode && t(item.mode)].filter(Boolean).join(" "));
     var words = normalise(filters.q).split(/\s+/);
     if (!words.every(function (word) { return text.indexOf(word) !== -1; })) return false;
     if (filters.cause && item.causes.indexOf(filters.cause) === -1) return false;
@@ -192,6 +192,8 @@ var Listings = (function () {
   function setupFilters(form, status, list, taxonomy, items) {
     var fields = Array.from(form.querySelectorAll("[name]"));
     var empty = element("p", "events-empty", t(items.length ? "noMatches" : "none"));
+    var navigationVersion = 0;
+    var resetVersion = 0;
     list.appendChild(empty);
     fillOptions(form, taxonomy);
 
@@ -239,26 +241,45 @@ var Listings = (function () {
       setTimeout(function () { target.card.scrollIntoView(); });
     }
 
-    var query = new URLSearchParams(location.search);
-    fields.forEach(function (field) {
-      if (!query.has(field.name)) return;
-      if (field.type === "checkbox") field.checked = true;
-      else field.value = query.get(field.name);
-    });
+    function restoreFromAddress() {
+      var query = new URLSearchParams(location.search);
+      fields.forEach(function (field) {
+        if (field.type === "checkbox") field.checked = query.has(field.name);
+        else field.value = query.get(field.name) || "";
+      });
+      apply();
+    }
+
+    function restoreAfterNavigation() {
+      var version = ++navigationVersion;
+      setTimeout(function () {
+        if (version !== navigationVersion) return;
+        restoreFromAddress();
+        showTarget();
+      });
+    }
+
+    restoreFromAddress();
 
     form.addEventListener("submit", function (event) { event.preventDefault(); });
     form.addEventListener("input", update);
-    form.addEventListener("reset", function () { setTimeout(update); });
+    form.addEventListener("reset", function () {
+      var version = ++resetVersion;
+      var navigation = navigationVersion;
+      setTimeout(function () {
+        if (version === resetVersion && navigation === navigationVersion) update();
+      });
+    });
     list.addEventListener("savedchange", function (event) {
       update();
       // Removing a bookmark can hide the card holding the focused button.
       if (event.target.closest(".event-card").hidden) status.focus();
     });
-    window.addEventListener("hashchange", showTarget);
+    window.addEventListener("hashchange", restoreAfterNavigation);
+    window.addEventListener("popstate", restoreAfterNavigation);
 
     form.hidden = false;
     status.hidden = false;
-    apply();
     showTarget();
   }
 

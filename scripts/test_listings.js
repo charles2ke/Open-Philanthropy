@@ -143,6 +143,12 @@ test("hybrid listings match both in person and remote", () => {
   assert.ok(matches({ ...item, mode: "hybrid" }, { mode: "in-person" }));
 });
 
+test("search includes the displayed attendance mode", () => {
+  assert.ok(matches(item, { q: "in person" }));
+  assert.ok(matches({ ...item, mode: "remote" }, { q: "remote" }));
+  assert.ok(matches({ ...item, mode: "hybrid" }, { q: "online" }));
+});
+
 test("worldwide listings match any location", () => {
   assert.ok(matches(item, { location: "brazil" }));
   assert.ok(!matches(item, { location: "kenya" }));
@@ -196,6 +202,61 @@ test("filter updates remove hidden listing hashes but preserve visible and other
   assert.equal(run("#project-a"), "/projects.html?q=not+found");
   assert.equal(run("#project-a", "clean water"), "/projects.html?q=clean+water#project-a");
   assert.equal(run("#about"), "/projects.html?q=not+found#about");
+});
+
+test("back navigation restores query controls and reapplies filters", () => {
+  const formListeners = {};
+  const windowListeners = {};
+  const timers = [];
+  const field = { name: "q", type: "text", value: "", checked: false };
+  let scrolls = 0;
+  const card = { hidden: false, scrollIntoView() { scrolls += 1; } };
+  const form = {
+    querySelectorAll: (selector) => selector === "[name]" ? [field] : [],
+    addEventListener: (name, listener) => { formListeners[name] = listener; }
+  };
+  const list = {
+    appendChild() {},
+    querySelectorAll: () => [],
+    addEventListener() {}
+  };
+  const status = {};
+  const location = { pathname: "/projects.html", search: "?q=missing", hash: "" };
+  const replacedUrls = [];
+  const listings = load({
+    document: {
+      documentElement: { lang: "en" },
+      createElement: () => ({ textContent: "", hidden: false }),
+      createTextNode: (text) => ({ nodeType: 3, textContent: text })
+    },
+    window: { addEventListener: (name, listener) => { windowListeners[name] = listener; } },
+    setTimeout: (callback) => { timers.push(callback); },
+    location,
+    history: { replaceState(_state, _title, url) { replacedUrls.push(url); } }
+  });
+  listings.setupFilters(form, status, list, {}, [{
+    id: "project-a", card, text: "clean water", causes: [], skills: [],
+    kind: "", mode: "", location: "", commitment: ""
+  }]);
+
+  assert.equal(field.value, "missing");
+  assert.equal(card.hidden, true);
+
+  formListeners.reset();
+  field.value = "stale";
+  location.search = "?q=water";
+  location.hash = "#project-a";
+  windowListeners.popstate();
+  windowListeners.hashchange();
+  assert.equal(field.value, "stale");
+  assert.equal(card.hidden, true);
+  while (timers.length) timers.shift()();
+
+  assert.equal(field.value, "water");
+  assert.equal(card.hidden, false);
+  assert.equal(status.textContent, "Showing 1 of 1");
+  assert.equal(scrolls, 1);
+  assert.equal(replacedUrls.length, 0);
 });
 
 test("saved-list changes remove hashes for listings they hide", () => {

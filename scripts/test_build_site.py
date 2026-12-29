@@ -91,6 +91,32 @@ class BuildSiteTests(unittest.TestCase):
             self.assertEqual(event["@type"], "Event")
             self.assertLessEqual(event["startDate"], event["endDate"])
 
+    def test_event_shows_inactive_organisations_as_text(self):
+        event = self.data["events"]["events"][0]
+        event["organisations"] = ["example-organisation", "expired-organisation"]
+        event["organizer"] = "Example Organisation · Expired Organisation"
+        self.data["organisations"]["organisations"].append({
+            "id": "expired-organisation",
+            "name": "Expired Organisation",
+            "causes": ["community"],
+            "country": "International",
+            "website": "https://expired.example.org/",
+            "description": "An expired organisation.",
+            "source": "https://expired.example.org/",
+            "added": "2026-01-01",
+            "lastChecked": "2026-01-01",
+            "expires": "2026-12-28",
+        })
+
+        html = build_site.Builder(self.data, TODAY).event(event)
+
+        self.assertIn(
+            '<a href="./organisations.html#organisation-example-organisation">Example Organisation</a> · '
+            "Expired Organisation",
+            html,
+        )
+        self.assertNotIn("#organisation-expired-organisation", html)
+
     def test_listing_text_is_escaped(self):
         html = build_site.card("x", "<b>", "A & B", [], [build_site.external('https://e.org/?a="', "<i>", '<script>"&')], "https://e.org/", [])
         self.assertIn("<h3>&lt;b&gt;</h3>", html)
