@@ -14,7 +14,10 @@ test("calendar reminders end on the next calendar day across DST", async () => {
   function node() {
     return {
       classList: { add() {} },
+      addEventListener() {},
       appendChild() {},
+      querySelector: node,
+      querySelectorAll: () => [],
       replaceChildren() {},
       setAttribute() {}
     };
@@ -25,11 +28,15 @@ test("calendar reminders end on the next calendar day across DST", async () => {
     { id: "multiple", start: "2027-11-05", end: "2027-11-07" },
     { id: "spring", start: "2027-03-14" }
   ].map((event) => ({
-    title: "Test event", category: "Volunteering", added: "2027-01-01",
+    mode: "remote", title: "Test event", category: "Volunteering", added: "2027-01-01",
     location: "Worldwide", organizer: "Example", description: "Test",
     url: "https://example.org/", ...event
   }));
   const context = {
+    history: { replaceState() {} },
+    location: { hash: "", pathname: "/", search: "" },
+    window: { addEventListener() {} },
+    URLSearchParams,
     Date: FixedDate,
     Blob,
     URL: { createObjectURL(blob) { blobs.push(blob); return "blob:test"; } },
@@ -40,7 +47,10 @@ test("calendar reminders end on the next calendar day across DST", async () => {
     },
     fetch: async () => ({ ok: true, json: async () => ({ events }) })
   };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../site/events.js"), "utf8"), context);
+  vm.createContext(context);
+  for (const script of ["listings.js", "events.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname, "../site", script), "utf8"), context);
+  }
   await new Promise(setImmediate);
   assert.equal(blobs.length, 3);
   const calendars = await Promise.all(blobs.map((blob) => blob.text()));

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find volunteering roles, internships and jobs in the nonprofit world by cause, skill, location and time.">
+    <title>Volunteering, internships and jobs — Open Philanthropy</title>
+    <link rel="canonical" href="https://charles2ke.github.io/Open-Philanthropy/opportunities.html">
+    <link rel="alternate" type="application/atom+xml" title="New listings on Open Philanthropy" href="./feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Volunteering, internships and jobs — Open Philanthropy">
+    <meta property="og:description" content="Find volunteering roles, internships and jobs in the nonprofit world by cause, skill, location and time.">
+    <meta property="og:url" content="https://charles2ke.github.io/Open-Philanthropy/opportunities.html">
+    <meta property="og:image" content="https://charles2ke.github.io/Open-Philanthropy/social-card.png">
+    <meta property="og:image:alt" content="Open Philanthropy: Make room for good">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./listings.js" defer></script>
+    <script src="./directory.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Open Philanthropy home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Open Philanthropy</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html#events">Events</a>
+        <a href="./opportunities.html" aria-current="page">Opportunities</a>
+        <a href="./organisations.html">Organisations</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./safety.html">Safety</a>
+        <a href="./index.html#heal">Heal</a>
+        <a href="./index.html#about">About</a>
+      </nav>
+    </header>
+
+    <main class="page" id="main" tabindex="-1">
+      <div class="section-heading">
+        <p class="eyebrow">Take part</p>
+        <h1>Find a role that fits.</h1>
+        <p>Volunteering roles, internships and jobs, kept apart so you know what you are applying for.</p>
+      </div>
+      <nav class="skill-prompts" aria-label="Find roles by skill">
+        <h2>What can you offer?</h2>
+        <ul>
+          <li><a href="./opportunities.html?skill=none">No special skills</a></li>
+          <li><a href="./opportunities.html?skill=languages">Languages</a></li>
+          <li><a href="./opportunities.html?skill=mapping">Maps</a></li>
+          <li><a href="./opportunities.html?skill=technology">Technology</a></li>
+          <li><a href="./opportunities.html?skill=writing">Writing</a></li>
+          <li><a href="./opportunities.html?skill=research">Research</a></li>
+          <li><a href="./opportunities.html?skill=people">Working with people</a></li>
+        </ul>
+      </nav>
+      <form class="filters" id="filters" role="search" aria-label="Filter opportunities" hidden>
+        <div class="filter">
+          <label for="filter-q">Search</label>
+          <input id="filter-q" name="q" type="search">
+        </div>
+        <div class="filter">
+          <label for="filter-cause">Cause</label>
+          <select id="filter-cause" name="cause" data-options="causes">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="filter-skill">Skill</label>
+          <select id="filter-skill" name="skill" data-options="skills">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="filter-kind">Type</label>
+          <select id="filter-kind" name="kind">
+            <option value="">Any</option>
+            <option value="Volunteering">Volunteering</option>
+            <option value="Internship">Internships</option>
+            <option value="Job">Jobs</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="filter-mode">In person or remote</label>
+          <select id="filter-mode" name="mode">
+            <option value="">Any</option>
+            <option value="in-person">In person</option>
+            <option value="remote">Remote</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="filter-location">Location</label>
+          <input id="filter-location" name="location" type="text" aria-describedby="location-hint">
+          <small id="location-hint">Worldwide listings always show.</small>
+        </div>
+        <div class="filter">
+          <label for="filter-commitment">Time</label>
+          <select id="filter-commitment" name="commitment">
+            <option value="">Any</option>
+            <option value="flexible">Flexible</option>
+            <option value="weekly">Weekly</option>
+            <option value="full-time">Full time</option>
+            <option value="varies">Varies</option>
+          </select>
+        </div>
+        <div class="filter filter-saved">
+          <input id="filter-saved" name="saved" type="checkbox" value="1">
+          <label for="filter-saved">Saved only</label>
+        </div>
+        <button class="filter-reset" type="reset">Clear filters</button>
+      </form>
+      <p class="filter-status" id="results" role="status" tabindex="-1" hidden></p>
+      <div class="listing-groups" id="listings" data-listings="opportunities">
+        <!-- build:opportunities -->
+        <p class="events-empty">Loading listings…</p>
+        <!-- /build:opportunities -->
+      </div>
+      <p class="page-note">
+        A listing is not an endorsement. <a href="./safety.html">See how listings are checked</a>, or
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new/choose">suggest one</a>. Saved items stay in this browser.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Open Philanthropy</span>
+      </a>
+      <p class="footer-links">
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new/choose">Suggest a listing</a>
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new?template=report-listing.yml">Report a problem</a>
+        <a href="./feed.xml">Feed of new listings</a>
+      </p>
+      <p>For a more generous world.</p>
+    </footer>
+  </body>
+</html>

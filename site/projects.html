@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Projects assessed by independent charity evaluators, with their reported impact and links to donate on the organisation’s own website.">
+    <title>Vetted projects — Open Philanthropy</title>
+    <link rel="canonical" href="https://charles2ke.github.io/Open-Philanthropy/projects.html">
+    <link rel="alternate" type="application/atom+xml" title="New listings on Open Philanthropy" href="./feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vetted projects — Open Philanthropy">
+    <meta property="og:description" content="Projects assessed by independent charity evaluators, with their reported impact and links to donate on the organisation’s own website.">
+    <meta property="og:url" content="https://charles2ke.github.io/Open-Philanthropy/projects.html">
+    <meta property="og:image" content="https://charles2ke.github.io/Open-Philanthropy/social-card.png">
+    <meta property="og:image:alt" content="Open Philanthropy: Make room for good">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./listings.js" defer></script>
+    <script src="./directory.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Open Philanthropy home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Open Philanthropy</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html#events">Events</a>
+        <a href="./opportunities.html">Opportunities</a>
+        <a href="./organisations.html">Organisations</a>
+        <a href="./projects.html" aria-current="page">Projects</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./safety.html">Safety</a>
+        <a href="./index.html#heal">Heal</a>
+        <a href="./index.html#about">About</a>
+      </nav>
+    </header>
+
+    <main class="page" id="main" tabindex="-1">
+      <div class="section-heading">
+        <p class="eyebrow">Give well</p>
+        <h1>Projects others have vetted.</h1>
+        <p>Each project was assessed by an independent evaluator, not by us. Donate links go to the organisation’s own website: this site never handles money.</p>
+      </div>
+      <form class="filters" id="filters" role="search" aria-label="Filter projects" hidden>
+        <div class="filter">
+          <label for="filter-q">Search</label>
+          <input id="filter-q" name="q" type="search">
+        </div>
+        <div class="filter">
+          <label for="filter-cause">Cause</label>
+          <select id="filter-cause" name="cause" data-options="causes">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="filter-location">Location</label>
+          <input id="filter-location" name="location" type="text">
+        </div>
+        <div class="filter filter-saved">
+          <input id="filter-saved" name="saved" type="checkbox" value="1">
+          <label for="filter-saved">Saved only</label>
+        </div>
+        <button class="filter-reset" type="reset">Clear filters</button>
+      </form>
+      <p class="filter-status" id="results" role="status" tabindex="-1" hidden></p>
+      <h2 class="visually-hidden">Listings</h2>
+      <div class="events-grid" id="listings" data-listings="projects">
+        <!-- build:projects -->
+        <p class="events-empty">Loading listings…</p>
+        <!-- /build:projects -->
+      </div>
+      <p class="page-note">
+        A listing is not an endorsement. <a href="./safety.html">See how listings are checked</a>, or
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new/choose">suggest one</a>. Saved items stay in this browser.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Open Philanthropy</span>
+      </a>
+      <p class="footer-links">
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new/choose">Suggest a listing</a>
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new?template=report-listing.yml">Report a problem</a>
+        <a href="./feed.xml">Feed of new listings</a>
+      </p>
+      <p>For a more generous world.</p>
+    </footer>
+  </body>
+</html>

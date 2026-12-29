@@ -10,7 +10,10 @@
       "organizer": "AmeriCorps",
       "description": "Volunteer in your community to honour Dr. Martin Luther King Jr. — “a day on, not a day off”.",
       "url": "https://americorps.gov/serve/volunteer/mlk-day",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community", "justice"],
+      "mode": "in-person",
+      "organisations": ["americorps"]
     },
     {
       "id": "social-justice-day-2027",
@@ -21,7 +24,10 @@
       "organizer": "United Nations",
       "description": "Support efforts to tackle poverty, exclusion, inequality and unemployment.",
       "url": "https://www.un.org/en/observances/social-justice-day",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["justice", "poverty"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     },
     {
       "id": "world-ngo-day-2027",
@@ -32,7 +38,10 @@
       "organizer": "World NGO Day Global Council",
       "description": "Recognise the founders, staff, volunteers and supporters of nonprofits and NGOs.",
       "url": "https://worldngoday.org/",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "causes": ["community"],
+      "mode": "hybrid",
+      "organisations": ["world-ngo-day-global-council"]
     },
     {
       "id": "global-volunteer-month-2027",
@@ -44,7 +53,10 @@
       "organizer": "Points of Light",
       "description": "A month-long celebration of volunteers and an invitation to find a way to serve.",
       "url": "https://www.pointsoflight.org/",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community"],
+      "mode": "hybrid",
+      "organisations": ["points-of-light"]
     },
     {
       "id": "earth-day-2027",
@@ -55,7 +67,10 @@
       "organizer": "EARTHDAY.ORG",
       "description": "Join or organise a clean-up, tree planting or other local action for the planet.",
       "url": "https://www.earthday.org/",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["environment"],
+      "mode": "in-person",
+      "organisations": ["earthday-org"]
     },
     {
       "id": "world-blood-donor-day-2027",
@@ -66,7 +81,10 @@
       "organizer": "World Health Organization",
       "description": "Thank voluntary blood donors and find out how to give blood where you live.",
       "url": "https://www.who.int/campaigns/world-blood-donor-day",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "causes": ["health"],
+      "mode": "in-person",
+      "organisations": ["world-health-organization"]
     },
     {
       "id": "world-refugee-day-2027",
@@ -77,7 +95,10 @@
       "organizer": "United Nations",
       "description": "Honour refugees and support organisations helping people forced to flee their homes.",
       "url": "https://www.un.org/en/observances/refugee-day",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "causes": ["humanitarian"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     },
     {
       "id": "mandela-day-2027",
@@ -88,7 +109,10 @@
       "organizer": "United Nations · Nelson Mandela Foundation",
       "description": "Give 67 minutes of service to your community — one for each year Mandela served.",
       "url": "https://www.un.org/en/observances/nelson-mandela-international-day",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community", "justice"],
+      "mode": "hybrid",
+      "organisations": ["united-nations", "nelson-mandela-foundation"]
     },
     {
       "id": "world-humanitarian-day-2027",
@@ -99,7 +123,10 @@
       "organizer": "United Nations",
       "description": "Honour humanitarian workers and support people affected by crises.",
       "url": "https://www.un.org/en/observances/humanitarian-day",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["humanitarian"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     },
     {
       "id": "charity-day-2027",
@@ -110,7 +137,10 @@
       "organizer": "United Nations",
       "description": "Recognise the role of charity in easing humanitarian crises and human suffering.",
       "url": "https://www.un.org/en/observances/charity-day",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community", "poverty"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     },
     {
       "id": "poverty-eradication-day-2027",
@@ -121,7 +151,10 @@
       "organizer": "United Nations",
       "description": "Stand with people living in poverty and support efforts to end it.",
       "url": "https://www.un.org/en/observances/day-for-eradicating-poverty",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "causes": ["poverty"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     },
     {
       "id": "world-kindness-day-2027",
@@ -132,7 +165,10 @@
       "organizer": "World Kindness Movement",
       "description": "Carry out an act of kindness, big or small, for someone in your community.",
       "url": "https://www.theworldkindnessmovement.org/",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community"],
+      "mode": "hybrid",
+      "organisations": ["world-kindness-movement"]
     },
     {
       "id": "giving-tuesday-2027",
@@ -143,7 +179,10 @@
       "organizer": "GivingTuesday",
       "description": "A global day of generosity: give, volunteer or support a cause you care about.",
       "url": "https://www.givingtuesday.org/",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community"],
+      "mode": "hybrid",
+      "organisations": ["givingtuesday"]
     },
     {
       "id": "international-volunteer-day-2027",
@@ -154,7 +193,10 @@
       "organizer": "United Nations",
       "description": "Celebrate volunteers everywhere and the difference they make.",
       "url": "https://www.un.org/en/observances/volunteer-day",
-      "added": "2026-12-18"
+      "added": "2026-12-18",
+      "causes": ["community"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     },
     {
       "id": "human-solidarity-day-2027",
@@ -165,7 +207,10 @@
       "organizer": "United Nations",
       "description": "A day to celebrate unity in diversity and to support initiatives that end poverty.",
       "url": "https://www.un.org/en/observances/human-solidarity-day",
-      "added": "2026-12-26"
+      "added": "2026-12-26",
+      "causes": ["justice", "poverty"],
+      "mode": "hybrid",
+      "organisations": ["united-nations"]
     }
   ]
 }

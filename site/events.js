@@ -1,32 +1,19 @@
 (function () {
   "use strict";
 
-  var NEW_DAYS = 7;
   var ALERT_DAYS = 14;
-  var DAY_MS = 24 * 60 * 60 * 1000;
+
+  var parseDate = Listings.parseDate;
+  var startOfToday = Listings.startOfToday;
+  var daysBetween = Listings.daysBetween;
+  var formatDate = Listings.formatDate;
+  var element = Listings.element;
 
   var list = document.getElementById("events-list");
   var alertBox = document.getElementById("events-alert");
   var reviewed = document.getElementById("events-reviewed");
   var newCount = document.getElementById("events-new-count");
-
-  function parseDate(value) {
-    var parts = String(value).split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]);
-  }
-
-  function startOfToday() {
-    var now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  }
-
-  function daysBetween(from, to) {
-    return Math.round((to - from) / DAY_MS);
-  }
-
-  function formatDate(date) {
-    return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-  }
+  var places = document.getElementById("events-places");
 
   function formatRange(event) {
     var start = parseDate(event.start);
@@ -41,17 +28,6 @@
     if (days === 0) return "Today";
     if (days === 1) return "Tomorrow";
     return "In " + days + " days";
-  }
-
-  function element(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-
-  function safeUrl(url) {
-    return /^https:\/\//.test(url) ? url : null;
   }
 
   function icsDate(date) {
@@ -91,7 +67,20 @@
     return URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
   }
 
-  function renderCard(item) {
+  function renderOrganisers(event, organisations) {
+    var meta = element("p", "event-meta", event.location + " · " + Listings.t(event.mode) + " · ");
+    var listed = organisations.filter(function (organisation) {
+      return (event.organisations || []).indexOf(organisation.id) !== -1 && parseDate(organisation.expires) >= startOfToday();
+    });
+    if (!listed.length) meta.appendChild(document.createTextNode(event.organizer));
+    listed.forEach(function (organisation, index) {
+      if (index) meta.appendChild(document.createTextNode(" · "));
+      meta.appendChild(Listings.organisationLink(organisation));
+    });
+    return meta;
+  }
+
+  function renderCard(item, organisations, lastReviewed) {
     var event = item.event;
     var card = element("article", "event-card");
     if (item.isNew) card.classList.add("is-new");
@@ -109,24 +98,24 @@
     time.setAttribute("datetime", event.start);
     card.appendChild(time);
 
-    card.appendChild(element("p", "event-meta", event.location + " · " + event.organizer));
+    card.appendChild(renderOrganisers(event, organisations));
     card.appendChild(element("p", "event-description", event.description));
 
     var actions = element("p", "event-actions");
-    var url = safeUrl(event.url);
-    if (url) {
-      var link = element("a", "text-link", "Learn more");
-      link.href = url;
-      link.rel = "noopener";
-      link.setAttribute("aria-label", "Learn more about " + event.title);
-      actions.appendChild(link);
-    }
+    actions.appendChild(Listings.externalLink(event.url, Listings.t("learnMore"), event.title));
     var reminder = element("a", "text-link", "Add reminder");
     reminder.href = calendarUrl(event);
     reminder.download = event.id + ".ics";
-    reminder.setAttribute("aria-label", "Add a calendar reminder for " + event.title);
+    reminder.setAttribute("aria-label", "Add reminder: " + event.title);
     actions.appendChild(reminder);
+    actions.appendChild(Listings.saveButton("event-" + event.id, event.title));
     card.appendChild(actions);
+    card.appendChild(Listings.provenance({
+      source: event.url,
+      added: event.added,
+      lastChecked: lastReviewed > event.added ? lastReviewed : event.added,
+      ends: event.end || event.start
+    }));
 
     return card;
   }
@@ -151,7 +140,29 @@
     alertBox.hidden = false;
   }
 
-  function render(data) {
+  /* Lists in-person events by place, a private alternative to a map. */
+  function renderPlaces(items) {
+    var groups = {};
+    items.forEach(function (item) {
+      if (item.event.mode === "remote") return;
+      (groups[item.event.location] = groups[item.event.location] || []).push(item.event);
+    });
+    var names = Object.keys(groups).sort();
+    var rows = names.map(function (name) {
+      var row = element("li", "", name + " (" + groups[name].length + "): ");
+      groups[name].forEach(function (event, index) {
+        if (index) row.appendChild(document.createTextNode(", "));
+        var link = element("a", "", event.title);
+        link.href = "#event-" + event.id;
+        row.appendChild(link);
+      });
+      return row;
+    });
+    places.querySelector("ul").replaceChildren.apply(places.querySelector("ul"), rows);
+    places.hidden = !names.length;
+  }
+
+  function render(data, organisations, taxonomy) {
     var today = startOfToday();
     var items = data.events
       .map(function (event) {
@@ -165,7 +176,7 @@
           end: end,
           days: days,
           ongoing: ongoing,
-          isNew: daysBetween(parseDate(event.added), today) < NEW_DAYS,
+          isNew: Listings.isNew(event.added),
           isSoon: end >= today && days <= ALERT_DAYS
         };
       })
@@ -177,14 +188,28 @@
       });
 
     list.replaceChildren();
-    if (!items.length) {
-      list.appendChild(element("p", "events-empty", "No upcoming events right now. Check back next week."));
-    }
-    items.forEach(function (item) {
-      var card = renderCard(item);
-      card.id = "event-" + item.event.id;
+    var entries = items.map(function (item) {
+      var event = item.event;
+      var card = renderCard(item, organisations, data.lastReviewed);
+      card.id = "event-" + event.id;
       list.appendChild(card);
+      return {
+        id: card.id,
+        card: card,
+        text: [event.title, event.category, event.location, event.organizer, event.description]
+          .concat(Listings.labels(taxonomy.causes, event.causes)).join(" "),
+        causes: event.causes || [],
+        kind: event.category,
+        mode: event.mode,
+        location: event.location,
+        start: event.start,
+        end: event.end || event.start
+      };
     });
+    renderPlaces(items);
+    Listings.setupFilters(
+      document.getElementById("filters"), document.getElementById("results"), list, taxonomy, entries
+    );
 
     renderAlert(items.filter(function (item) { return item.isSoon; }));
 
@@ -198,13 +223,16 @@
 
   if (!list) return;
 
-  fetch("./events.json", { cache: "no-cache" })
-    .then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    })
-    .then(render)
-    .catch(function () {
-      list.replaceChildren(element("p", "events-empty", "Events could not be loaded. Please try again later."));
-    });
+  /* Events still work without the organisation directory or the cause names. */
+  function optional(name, fallback) {
+    return Listings.loadJson(name).catch(function () { return fallback; });
+  }
+
+  Promise.all([
+    Listings.loadJson("events"),
+    optional("organisations", { organisations: [] }),
+    optional("taxonomy", {})
+  ])
+    .then(function (data) { render(data[0], data[1].organisations || [], data[2]); })
+    .catch(function () { Listings.showFailure(list); });
 })();

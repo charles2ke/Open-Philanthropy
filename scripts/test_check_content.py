@@ -1,0 +1,108 @@
+import copy
+import datetime
+import re
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import check_content
+
+ROOT = Path(__file__).resolve().parent.parent
+FORMS = ROOT / ".github" / "ISSUE_TEMPLATE"
+TODAY = datetime.date(2026, 12, 29)
+
+
+class CheckContentTests(unittest.TestCase):
+    def setUp(self):
+        self.data = copy.deepcopy(check_content.load())
+
+    def assert_error(self, text):
+        errors = check_content.validate(self.data)
+        self.assertTrue(any(text in error for error in errors), errors)
+
+    def test_published_data_is_valid(self):
+        self.assertEqual(check_content.validate(self.data), [])
+
+    def test_required_and_unknown_fields(self):
+        item = self.data["opportunities"]["opportunities"][0]
+        del item["source"]
+        item["sauce"] = "x"
+        self.assert_error("missing source")
+        self.assert_error("unknown field sauce")
+
+    def test_urls_must_be_https(self):
+        project = self.data["projects"]["projects"][0]
+        for url in ("http://example.org", "javascript:alert(1)", "https://user@example.org", "https://a b.org", 5):
+            project["donateUrl"] = url
+            self.assert_error("donateUrl must be a full https:// address")
+
+    def test_nested_urls_are_checked(self):
+        self.data["projects"]["projects"][0]["updates"][0]["url"] = "http://example.org"
+        self.assert_error("updates url must be")
+
+    def test_references_must_exist(self):
+        self.data["opportunities"]["opportunities"][0]["organisation"] = "nobody"
+        self.data["events"]["events"][0]["organisations"] = ["nobody"]
+        self.data["projects"]["projects"][0]["causes"] = ["nothing"]
+        self.assert_error("organisation must be the id")
+        self.assert_error("organisations has unknown ids: nobody")
+        self.assert_error("causes has unknown ids: nothing")
+
+    def test_expiry_dates(self):
+        item = self.data["organisations"]["organisations"][0]
+        item["expires"] = "2026-01-01"
+        self.assert_error("expires is before lastChecked")
+        item["expires"] = "2029-01-01"
+        self.assert_error("expires must be within a year")
+        item["expires"] = "soon"
+        self.assert_error("expires must be a YYYY-MM-DD date")
+
+    def test_duplicate_ids(self):
+        items = self.data["organisations"]["organisations"]
+        items.append(copy.deepcopy(items[0]))
+        self.assert_error("duplicate id")
+
+    def test_report_lists_expired_and_expiring_listings(self):
+        items = self.data["opportunities"]["opportunities"]
+        expires = check_content.parse_date(items[0]["expires"])
+        soon = check_content.report(self.data, expires, [], {})
+        self.assertIn(items[0]["id"], soon.split("## Listings expiring")[1])
+        late = check_content.report(self.data, expires + datetime.timedelta(days=1), [], {})
+        self.assertIn(items[0]["id"], late.split("## Expired listings")[1].split("## Listings expiring")[0])
+
+    def test_link_check_covers_listings_and_heal(self):
+        links = check_content.collect_links(self.data, check_content.read_pages())
+        self.assertIn(self.data["projects"]["projects"][0]["donateUrl"], links)
+        for page in ("", "you.html", "together.html", "world.html", "impact.html"):
+            self.assertIn(f"https://charles2ke.github.io/Heal/{page}", links)
+
+    def test_broken_links_are_reported(self):
+        with mock.patch.object(check_content, "check_link", return_value=(False, "HTTP 404")):
+            self.assertEqual(
+                check_content.broken_links({"https://example.org/": "guides.html"}),
+                ["guides.html: https://example.org/ (HTTP 404)"],
+            )
+
+    def test_pages_use_known_skills_that_have_listings(self):
+        used = {skill for item in self.data["opportunities"]["opportunities"] for skill in item["skills"]}
+        html = "".join(path.read_text(encoding="utf-8") for path in check_content.SITE.glob("*.html"))
+        prompts = set(re.findall(r"\?skill=([\w-]+)", html))
+        self.assertTrue(prompts)
+        self.assertLessEqual(prompts, used)
+
+    def test_forms_offer_every_cause_and_skill(self):
+        causes = [entry["label"] for entry in self.data["taxonomy"]["causes"]]
+        skills = [entry["label"] for entry in self.data["taxonomy"]["skills"]]
+        for name, labels in {
+            "event.yml": causes, "organisation.yml": causes, "project.yml": causes, "opportunity.yml": causes + skills,
+        }.items():
+            form = (FORMS / name).read_text(encoding="utf-8")
+            for label in labels:
+                self.assertIn(f"- {label}\n", form, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

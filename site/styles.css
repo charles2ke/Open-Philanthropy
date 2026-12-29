@@ -13,8 +13,39 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  background: var(--green);
+  color: white;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+main:focus {
+  outline: none;
 }
 
 body {
@@ -32,6 +63,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem 2rem;
   padding: 1.25rem clamp(1.25rem, 6vw, 6rem);
 }
 
@@ -60,19 +92,25 @@ a {
   font-size: 1.15rem;
 }
 
-nav {
+.site-header nav {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
 }
 
-nav a {
+.site-header nav a {
   color: var(--muted);
   font-size: 0.9rem;
   text-decoration: none;
 }
 
-nav a:hover,
-nav a:focus-visible {
+.site-header nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 0.25rem;
@@ -138,7 +176,12 @@ nav a:focus-visible {
 }
 
 .button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+.filter-status:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 4px;
 }
@@ -227,6 +270,7 @@ a:focus-visible {
   text-align: center;
 }
 
+.section-heading h1,
 .section-heading h2,
 .about-section h2 {
   margin: 0;
@@ -278,6 +322,13 @@ a:focus-visible {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.6;
+}
+
+.focus-card .card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1rem;
 }
 
 .card-symbol {
@@ -355,10 +406,6 @@ a:focus-visible {
   font-weight: 700;
 }
 
-.badge[hidden] {
-  display: none;
-}
-
 .badge-new {
   background: var(--lime);
   color: var(--ink);
@@ -392,9 +439,220 @@ a:focus-visible {
 .event-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
   margin: auto 0 0;
   padding-top: 1rem;
+}
+
+.external-note {
+  font-weight: 400;
+}
+
+.save-button,
+.filter-reset {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--green);
+  border-radius: 1rem;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+
+.save-button[aria-pressed="true"]::before {
+  content: "✓ " / "";
+}
+
+.listing-fact {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.listing-provenance {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.listing-provenance .text-link {
+  font-size: inherit;
+}
+
+.filters {
+  display: grid;
+  max-width: 70rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: #edf0e7;
+}
+
+.filter label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filter input:not([type="checkbox"]),
+.filter select {
+  width: 100%;
+  height: 2.6rem;
+  padding: 0 0.6rem;
+  border: 1px solid #7b8b84;
+  border-radius: 0.2rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.filter small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.filter-saved {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.6rem;
+  margin-top: 1.4rem;
+}
+
+.filter-saved label {
+  margin: 0;
+}
+
+.filter-saved input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--green);
+}
+
+.filter-reset {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.filter-status,
+.events-places,
+.page-note {
+  max-width: 70rem;
+  margin: 0 auto 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.events-places {
+  margin-top: 1.5rem;
+}
+
+.events-places summary {
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-note {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.page {
+  padding: 4rem clamp(1.25rem, 10vw, 9rem) 5rem;
+}
+
+.listing-group {
+  max-width: 70rem;
+  margin: 0 auto 2.5rem;
+}
+
+.listing-group h2,
+.guide h2,
+.skill-prompts h2 {
+  margin: 0 0 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.skill-prompts {
+  max-width: 70rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.skill-prompts h2 {
+  font-size: 1.4rem;
+}
+
+.skill-prompts ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-prompts a {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #aec195;
+  border-radius: 2rem;
+  background: #fff;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.skill-prompts a:hover {
+  border-color: var(--green);
+  text-decoration: underline;
+}
+
+.guide {
+  max-width: 46rem;
+  margin: 0 auto 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  background: #fff;
+  line-height: 1.7;
+}
+
+.guide h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.guide ul {
+  padding-left: 1.25rem;
+}
+
+.guide li {
+  margin-bottom: 0.4rem;
+}
+
+.guide-sources {
+  font-size: 0.9rem;
 }
 
 .events-empty,
@@ -495,6 +753,12 @@ a:focus-visible {
   border-top: 1px solid var(--line);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
 .site-footer p {
   color: var(--muted);
   font-size: 0.85rem;
@@ -529,6 +793,11 @@ a:focus-visible {
   .focus-card {
     min-height: 13rem;
   }
+
+  .site-header,
+  .site-footer {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 480px) {
@@ -539,15 +808,14 @@ a:focus-visible {
   }
 
   .site-header {
-    flex-wrap: wrap;
     row-gap: 0.75rem;
   }
 
-  nav {
-    gap: 1rem;
+  .site-header nav {
+    gap: 0.5rem 1rem;
   }
 
-  nav a,
+  .site-header nav a,
   .site-header .brand {
     white-space: nowrap;
   }
@@ -568,7 +836,6 @@ a:focus-visible {
 
   .site-footer p {
     margin-top: 0.35rem;
-    text-align: right;
   }
 }
 
