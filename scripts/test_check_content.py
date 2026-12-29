@@ -1,5 +1,6 @@
 import copy
 import datetime
+import json
 import re
 import sys
 import unittest
@@ -11,19 +12,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_content
 
 ROOT = Path(__file__).resolve().parent.parent
+FIXTURE = Path(__file__).resolve().parent / "content_fixture.json"
 FORMS = ROOT / ".github" / "ISSUE_TEMPLATE"
 TODAY = datetime.date(2026, 12, 29)
 
 
 class CheckContentTests(unittest.TestCase):
     def setUp(self):
-        self.data = copy.deepcopy(check_content.load())
+        self.data = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
     def assert_error(self, text):
         errors = check_content.validate(self.data)
         self.assertTrue(any(text in error for error in errors), errors)
 
     def test_published_data_is_valid(self):
+        self.assertEqual(check_content.validate(check_content.load()), [])
+
+    def test_fixture_is_valid_with_empty_listings(self):
+        self.assertEqual(check_content.validate(self.data), [])
+        for kind in ("events", *check_content.TYPES):
+            self.data[kind][kind] = []
         self.assertEqual(check_content.validate(self.data), [])
 
     def test_required_and_unknown_fields(self):
@@ -35,9 +43,18 @@ class CheckContentTests(unittest.TestCase):
 
     def test_urls_must_be_https(self):
         project = self.data["projects"]["projects"][0]
-        for url in ("http://example.org", "javascript:alert(1)", "https://user@example.org", "https://a b.org", 5):
+        for url in (
+            "http://example.org", "javascript:alert(1)", "https://user@example.org",
+            "https://a b.org", "https://example.org:invalid", "https://example.org:65536", 5,
+        ):
             project["donateUrl"] = url
             self.assert_error("donateUrl must be a full https:// address")
+
+    def test_https_accepts_uppercase_scheme_and_valid_port(self):
+        project = self.data["projects"]["projects"][0]
+        for url in ("HTTPS://example.org", "https://example.org:8443/path"):
+            project["donateUrl"] = url
+            self.assertEqual(check_content.validate(self.data), [])
 
     def test_nested_urls_are_checked(self):
         self.data["projects"]["projects"][0]["updates"][0]["url"] = "http://example.org"
@@ -86,16 +103,18 @@ class CheckContentTests(unittest.TestCase):
                 ["guides.html: https://example.org/ (HTTP 404)"],
             )
 
-    def test_pages_use_known_skills_that_have_listings(self):
-        used = {skill for item in self.data["opportunities"]["opportunities"] for skill in item["skills"]}
+    def test_pages_use_known_taxonomy_skills(self):
+        taxonomy = check_content.load()["taxonomy"]
+        known = {skill["id"] for skill in taxonomy["skills"]}
         html = "".join(path.read_text(encoding="utf-8") for path in check_content.SITE.glob("*.html"))
         prompts = set(re.findall(r"\?skill=([\w-]+)", html))
         self.assertTrue(prompts)
-        self.assertLessEqual(prompts, used)
+        self.assertLessEqual(prompts, known)
 
     def test_forms_offer_every_cause_and_skill(self):
-        causes = [entry["label"] for entry in self.data["taxonomy"]["causes"]]
-        skills = [entry["label"] for entry in self.data["taxonomy"]["skills"]]
+        taxonomy = check_content.load()["taxonomy"]
+        causes = [entry["label"] for entry in taxonomy["causes"]]
+        skills = [entry["label"] for entry in taxonomy["skills"]]
         for name, labels in {
             "event.yml": causes, "organisation.yml": causes, "project.yml": causes, "opportunity.yml": causes + skills,
         }.items():

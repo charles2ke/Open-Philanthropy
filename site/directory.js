@@ -62,7 +62,7 @@
       card.appendChild(fact("Time", item.commitmentDetail));
       card.appendChild(fact("Requirements", item.requirements));
       finishCard(card, item, item.title, [L.externalLink(item.url, L.t("apply"), item.title)]);
-      return { card: card, extra: [item.kind, item.requirements].concat(skills) };
+      return { card: card, extra: [item.kind, item.requirements, item.commitmentDetail].concat(skills) };
     },
     organisations: function (item, context) {
       var causes = L.labels(context.taxonomy.causes, item.causes).join(", ");
@@ -91,7 +91,12 @@
         card.appendChild(line);
       });
       finishCard(card, item, item.title, [L.externalLink(item.donateUrl, L.t("donate"), item.title)]);
-      return { card: card, extra: [item.vettedBy.name] };
+      return {
+        card: card,
+        extra: [item.vettedBy.name].concat(item.updates.reduce(function (terms, update) {
+          return terms.concat(update.period, update.text);
+        }, []))
+      };
     }
   };
 

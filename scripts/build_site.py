@@ -23,6 +23,7 @@ from check_events import parse_date  # noqa: E402
 
 BASE_URL = "https://charles2ke.github.io/Open-Philanthropy/"
 FEED_LIMIT = 50
+EXPIRY_ZONE = datetime.timezone(datetime.timedelta(hours=-12))
 MODES = {"in-person": "In person", "remote": "Remote", "hybrid": "In person or online"}
 ATTENDANCE = {
     "in-person": "OfflineEventAttendanceMode",
@@ -56,9 +57,16 @@ def active(items, today):
     return [item for item in items if parse_date(last_day(item)) >= today]
 
 
-def external(url, label):
+def expiry_today(now=None):
+    """Keep static listings until their last day has ended in every timezone."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return now.astimezone(EXPIRY_ZONE).date()
+
+
+def external(url, label, context=None):
+    context_html = f'<span class="visually-hidden">: {escape(context)}</span>' if context else ""
     return (
-        f'<a class="text-link" href="{escape(url)}" rel="external noopener">{escape(label)} '
+        f'<a class="text-link" href="{escape(url)}" rel="external noopener">{escape(label)}{context_html} '
         '<span class="external-note">(external site)</span></a>'
     )
 
@@ -95,8 +103,9 @@ def listing_dates(item):
 
 
 class Builder:
-    def __init__(self, data, today):
+    def __init__(self, data, today, updated=None):
         self.data = data
+        self.updated = updated or datetime.datetime.now(datetime.timezone.utc)
         self.items = {name: active(data[name][name], today) for name in PAGES}
         self.items["events"].sort(key=lambda event: event["start"])
         self.names = {o["id"]: o["name"] for o in data["organisations"]["organisations"]}
@@ -125,7 +134,7 @@ class Builder:
                 paragraph("event-meta", f"{escape(item['location'])} · {MODES[item['mode']]} · {organisers}"),
                 paragraph("event-description", escape(item["description"])),
             ],
-            [external(item["url"], "Learn more")], item["url"],
+            [external(item["url"], "Learn more", item["title"])], item["url"],
             [f"Added {format_date(item['added'])}", f"Last checked {format_date(reviewed)}", f"Ends {format_date(end)}"],
         )
 
@@ -140,14 +149,14 @@ class Builder:
                 fact("Time", item["commitmentDetail"]),
                 fact("Requirements", item["requirements"]),
             ],
-            [external(item["url"], "Apply or learn more")], item["source"], listing_dates(item),
+            [external(item["url"], "Apply or learn more", item["title"])], item["source"], listing_dates(item),
         )
 
     def organisation_card(self, item):
         return card(
             f"organisation-{item['id']}", item["name"], self.label("causes", item["causes"]),
             [paragraph("event-meta", escape(item["country"])), paragraph("event-description", escape(item["description"]))],
-            [external(item["website"], "Visit website")], item["source"], listing_dates(item),
+            [external(item["website"], "Visit website", item["name"])], item["source"], listing_dates(item),
         )
 
     def project(self, item):
@@ -162,12 +171,12 @@ class Builder:
                     paragraph(
                         "listing-fact",
                         f"<strong>Reported impact ({escape(update['period'])}):</strong> {escape(update['text'])} "
-                        + external(update["url"], "Read the report"),
+                        + external(update["url"], "Read the report", item["title"]),
                     )
                     for update in item["updates"]
                 ),
             ],
-            [external(item["donateUrl"], "Donate")], item["source"], listing_dates(item),
+            [external(item["donateUrl"], "Donate", item["title"])], item["source"], listing_dates(item),
         )
 
     def listings(self, name):
@@ -191,10 +200,14 @@ class Builder:
     def structured_data(self):
         graph = []
         for item in self.items["events"]:
+            virtual = {"@type": "VirtualLocation", "url": item["url"]}
+            physical = {"@type": "Place", "name": item["location"], "address": item["location"]}
             if item["mode"] == "remote":
-                location = {"@type": "VirtualLocation", "url": item["url"]}
+                location = virtual
+            elif item["mode"] == "hybrid":
+                location = [physical, virtual]
             else:
-                location = {"@type": "Place", "name": item["location"], "address": item["location"]}
+                location = physical
             graph.append({
                 "@type": "Event",
                 "name": item["title"],
@@ -217,7 +230,7 @@ class Builder:
             for item in self.items[name]
         ]
         entries.sort(key=lambda entry: entry[0], reverse=True)
-        updated = entries[0][0] if entries else self.data["events"]["lastReviewed"]
+        updated = self.updated.astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
         lines = [
             '<?xml version="1.0" encoding="utf-8"?>',
             '<feed xmlns="http://www.w3.org/2005/Atom">',
@@ -225,7 +238,7 @@ class Builder:
             f"<id>{BASE_URL}</id>",
             f'<link href="{BASE_URL}"/>',
             f'<link rel="self" type="application/atom+xml" href="{BASE_URL}feed.xml"/>',
-            f"<updated>{updated}T00:00:00Z</updated>",
+            f"<updated>{updated}</updated>",
             "<author><name>Open Philanthropy</name></author>",
         ]
         for added, listing_id, page, item in entries[:FEED_LIMIT]:
@@ -281,7 +294,7 @@ def build(output, today, site=SITE):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=SITE.parent / "_site")
-    parser.add_argument("--today", type=parse_date, default=datetime.date.today())
+    parser.add_argument("--today", type=parse_date, default=expiry_today())
     args = parser.parse_args(argv)
     try:
         build(args.output, args.today)

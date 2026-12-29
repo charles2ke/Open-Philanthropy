@@ -67,6 +67,7 @@ def is_https(value):
         return False
     try:
         parts = urlsplit(value)
+        _ = parts.port
     except ValueError:
         return False
     return parts.scheme == "https" and "." in (parts.hostname or "") and "@" not in parts.netloc

@@ -71,11 +71,11 @@ var Listings = (function () {
   }
 
   function safeUrl(url) {
-    return /^https:\/\//.test(url) ? url : null;
+    return /^https:\/\//i.test(url) ? url : null;
   }
 
   function hostname(url) {
-    return url.replace(/^https:\/\/(www\.)?/, "").split(/[/?#]/)[0];
+    return url.replace(/^https:\/\/(www\.)?/i, "").split(/[/?#]/)[0];
   }
 
   /* A link to another website, labelled as external. `context` tells screen reader users what it is about. */
@@ -222,7 +222,10 @@ var Listings = (function () {
         if (filters[name]) query.set(name, filters[name] === true ? "1" : filters[name]);
       });
       var search = query.toString();
-      history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + location.hash);
+      var hash = location.hash;
+      var target = items.filter(function (item) { return item.id === hash.slice(1); })[0];
+      if (target && target.card.hidden) hash = "";
+      history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + hash);
     }
 
     /* Shows the listing named in the address, clearing the filters if they hide it. */
@@ -247,7 +250,7 @@ var Listings = (function () {
     form.addEventListener("input", update);
     form.addEventListener("reset", function () { setTimeout(update); });
     list.addEventListener("savedchange", function (event) {
-      apply();
+      update();
       // Removing a bookmark can hide the card holding the focused button.
       if (event.target.closest(".event-card").hidden) status.focus();
     });

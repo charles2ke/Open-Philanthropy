@@ -7,6 +7,7 @@ import unittest
 import xml.etree.ElementTree as ElementTree
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -30,11 +31,17 @@ class Page(HTMLParser):
 
 
 class BuildSiteTests(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((Path(__file__).parent / "content_fixture.json").read_text(encoding="utf-8"))
+
     def build(self, today=TODAY):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         output = Path(folder.name)
-        build_site.build(output, today)
+        with mock.patch.object(build_site, "load", return_value=self.data):
+            build_site.build(output, today)
+        for name in build_site.PAGES:
+            (output / f"{name}.json").write_text(json.dumps(self.data[name]), encoding="utf-8")
         return output
 
     def test_listings_are_readable_without_javascript(self):
@@ -85,10 +92,75 @@ class BuildSiteTests(unittest.TestCase):
             self.assertLessEqual(event["startDate"], event["endDate"])
 
     def test_listing_text_is_escaped(self):
-        html = build_site.card("x", "<b>", "A & B", [], [build_site.external('https://e.org/?a="', "<i>")], "https://e.org/", [])
+        html = build_site.card("x", "<b>", "A & B", [], [build_site.external('https://e.org/?a="', "<i>", '<script>"&')], "https://e.org/", [])
         self.assertIn("<h3>&lt;b&gt;</h3>", html)
         self.assertNotIn("<i>", html)
         self.assertIn("a=&quot;", html)
+        self.assertIn('<span class="visually-hidden">: &lt;script&gt;&quot;&amp;</span>', html)
+
+    def test_static_action_and_report_links_name_the_listing(self):
+        builder = build_site.Builder(self.data, TODAY)
+        for name, render in [
+            ("events", builder.event), ("opportunities", builder.opportunity),
+            ("organisations", builder.organisation_card), ("projects", builder.project),
+        ]:
+            item = self.data[name][name][0]
+            context = f'<span class="visually-hidden">: {build_site.escape(item.get("title") or item["name"])}</span>'
+            self.assertIn(context, render(item))
+            if name == "projects":
+                self.assertIn("Read the report" + context, render(item))
+
+    def test_static_expiry_waits_for_the_last_local_day(self):
+        item = {"start": "2027-01-18"}
+        for instant in ("2027-01-19T00:15:00+00:00", "2027-01-19T11:59:59+00:00"):
+            today = build_site.expiry_today(datetime.datetime.fromisoformat(instant))
+            self.assertEqual(build_site.active([item], today), [item])
+        today = build_site.expiry_today(datetime.datetime.fromisoformat("2027-01-19T12:00:00+00:00"))
+        self.assertEqual(build_site.active([item], today), [])
+
+    def test_structured_data_locations_follow_attendance_mode(self):
+        event = self.data["events"]["events"][0]
+        for mode, types in [
+            ("hybrid", ["Place", "VirtualLocation"]),
+            ("remote", ["VirtualLocation"]), ("in-person", ["Place"]),
+        ]:
+            event["mode"] = mode
+            block = build_site.Builder(self.data, TODAY).structured_data()
+            graph = json.loads(re.search(r">(.*?)</script>", block).group(1))["@graph"]
+            location = graph[0]["location"]
+            self.assertEqual(isinstance(location, list), mode == "hybrid")
+            locations = location if isinstance(location, list) else [location]
+            self.assertEqual([place["@type"] for place in locations], types)
+            for place in locations:
+                if place["@type"] == "VirtualLocation":
+                    self.assertEqual(place["url"], event["url"])
+                else:
+                    self.assertEqual(place["address"], event["location"])
+
+    def test_feed_revision_advances_for_same_day_additions_and_expiry(self):
+        atom = "{http://www.w3.org/2005/Atom}"
+        def revision(hour, today=TODAY):
+            updated = datetime.datetime(2026, 12, 29, hour, tzinfo=datetime.timezone.utc)
+            root = ElementTree.fromstring(build_site.Builder(self.data, today, updated=updated).feed())
+            return root.findtext(f"{atom}updated"), len(root.findall(f"{atom}entry"))
+
+        before, count = revision(1)
+        event = dict(self.data["events"]["events"][0], id="another-event")
+        self.data["events"]["events"].append(event)
+        after, added_count = revision(2)
+        self.assertGreater(after, before)
+        self.assertEqual(added_count, count + 1)
+        expired, expired_count = revision(3, datetime.date(2030, 1, 1))
+        self.assertGreater(expired, after)
+        self.assertEqual(expired_count, 0)
+
+    def test_empty_lists_build_successfully(self):
+        for name in build_site.PAGES:
+            self.data[name][name] = []
+        output = self.build()
+        for page in build_site.PAGES.values():
+            self.assertIn(build_site.EMPTY, (output / page).read_text(encoding="utf-8"))
+        self.assertNotIn("<entry>", (output / "feed.xml").read_text(encoding="utf-8"))
 
     def test_missing_marker_stops_the_build(self):
         with self.assertRaises(ValueError):

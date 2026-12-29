@@ -63,6 +63,10 @@ and [`site/directory.js`](site/directory.js) shows the other lists. They:
   it ends or expires,
 - save bookmarks in the visitor's browser only.
 
+JavaScript hides listings after their final day in the visitor's local timezone.
+The daily static build waits until that day has ended everywhere (UTC−12), so
+no-JavaScript listings may remain a little longer but never disappear early.
+
 Events starting in the next 14 days (or happening now) also trigger an alert,
 and each event has an **Add reminder** calendar file (`.ics`) with a reminder
 one day before.
@@ -90,6 +94,9 @@ The published site has an Atom feed at
 <https://charles2ke.github.io/Open-Philanthropy/feed.xml>. The site doesn't
 collect email addresses. To get new listings by email, use any feed-to-email
 service.
+
+The feed's revision timestamp is the UTC build time, so same-day additions and
+expiry removals advance it independently of individual listings' added dates.
 
 ### Translations
 
