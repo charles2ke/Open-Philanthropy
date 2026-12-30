@@ -1,5 +1,7 @@
 # Open Philanthropy
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-charles2ke-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/charles2ke)
+
 An introduction to nonprofit and NGO work, philanthropy, and volunteering
 programmes around the world.
 
