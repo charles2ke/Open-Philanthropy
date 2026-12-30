@@ -74,7 +74,7 @@ server, build system, or runtime package dependencies.
 | Checklist item | Status |
 |---|---|
 | Dependencies and known vulnerabilities | No runtime packages are used. GitHub Actions are pinned to immutable commit SHAs; Dependabot checks for action updates weekly. The configured versions were checked against GitHub's advisory database with no advisories found. |
-| CI, build, and lint | CI runs the Python and JavaScript tests, JSON validation, and JavaScript syntax check on every pull request and push to `main`. A separate build and lint step is N/A because the static files are published directly and no linter/build tool is configured. |
+| CI, build, and lint | CI runs the Python and JavaScript tests, JSON validation, and JavaScript syntax check on every pull request and push to `main`. A separate build is N/A because the static files are published directly. Linting is outstanding: no linter is configured. |
 | Test coverage | Existing tests cover event validation, expired-event filtering, and calendar generation. There are no skipped tests. |
 | Secrets and security | The site has no application credentials or authentication. CodeQL analyzes Python and JavaScript; Dependabot monitors workflow actions. Secret scanning, dependency alerts, and requiring CI checks are repository settings that administrators must enable; these settings cannot be verified or changed in this repository. |
 | Observability | Server-side structured logs, metrics, health checks, and error tracking are N/A because the project has no application server or backend. GitHub Pages provides deployment status. |

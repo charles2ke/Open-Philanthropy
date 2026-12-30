@@ -7,10 +7,9 @@ The current `main` branch is the supported version of this static website.
 ## Reporting a vulnerability
 
 Please report suspected vulnerabilities privately through GitHub's
-**Security** tab using **Report a vulnerability**, if private vulnerability
-reporting is enabled for this repository. Otherwise, contact the repository
-maintainers privately through GitHub. Do not publish sensitive details in an
-issue or pull request before maintainers have had a chance to investigate.
+**Security** tab using **Report a vulnerability**. Do not publish sensitive
+details in an issue or pull request before maintainers have had a chance to
+investigate.
 
 The repository has no application accounts, server-side API, or credentials.
 CodeQL analyzes its Python and JavaScript code, and Dependabot checks pinned
