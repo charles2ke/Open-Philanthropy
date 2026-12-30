@@ -65,3 +65,20 @@ to `main`, including when a pull request is merged. The workflow is
 To enable deployment for a repository, set **Settings → Pages → Build and
 deployment → Source** to **GitHub Actions**. The published site is available at
 <https://charles2ke.github.io/Open-Philanthropy/>.
+
+## Production readiness
+
+This project is a static site: it is served from `site/` without an application
+server, build system, or runtime package dependencies.
+
+| Checklist item | Status |
+|---|---|
+| Dependencies and known vulnerabilities | No runtime packages are used. GitHub Actions are pinned to immutable commit SHAs; Dependabot checks for action updates weekly. The configured versions were checked against GitHub's advisory database with no advisories found. |
+| CI, build, and lint | CI runs the Python and JavaScript tests, JSON validation, and JavaScript syntax check on every pull request and push to `main`. A separate build is N/A because the static files are published directly. Linting is outstanding: no linter is configured. |
+| Test coverage | Existing tests cover event validation, expired-event filtering, and calendar generation. There are no skipped tests. |
+| Secrets and security | The site has no application credentials or authentication. CodeQL analyzes Python and JavaScript; Dependabot monitors workflow actions. Administrators must ensure private vulnerability reporting is enabled and enable secret scanning, dependency alerts, and required CI checks in repository settings. |
+| Observability | Server-side structured logs, metrics, health checks, and error tracking are N/A because the project has no application server or backend. GitHub Pages provides deployment status. |
+| Configuration and environments | Environment-specific settings and secret stores are N/A: the site has no runtime configuration or environment variables. Local preview and production publishing are documented above; there is no separate staging site. |
+| Documentation | Setup and deployment instructions are in this README; contribution guidance is in [`CONTRIBUTING.md`](CONTRIBUTING.md), security reporting in [`SECURITY.md`](SECURITY.md), and the project license in [`LICENSE`](LICENSE). |
+| Releases and reproducibility | Versioned application releases, changelog, and build artifacts are N/A because there is no packaged application or build. Publishing deploys the committed static files from `main`. |
+| Performance and reliability | Server timeouts, retries, graceful shutdown, and backend load testing are N/A because there is no server process. The site consists of static assets and has no server-side request path. |
