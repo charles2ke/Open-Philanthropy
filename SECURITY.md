@@ -13,5 +13,6 @@ investigate.
 
 The repository has no application accounts, server-side API, or credentials.
 CodeQL analyzes its Python and JavaScript code, and Dependabot checks pinned
-GitHub Actions dependencies. Repository administrators should also enable
-GitHub secret scanning and dependency alerts in repository security settings.
+GitHub Actions dependencies. In repository security settings, administrators
+should enable GitHub secret scanning and dependency alerts, and ensure private
+vulnerability reporting remains enabled.
