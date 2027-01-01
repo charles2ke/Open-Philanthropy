@@ -8,6 +8,7 @@ status 1 if the data is invalid.
 
 import argparse
 import datetime
+import http.client
 import json
 import re
 import sys
@@ -80,7 +81,7 @@ def check_link(url, timeout=15):
             return response.status < 400, str(response.status)
     except urllib.error.HTTPError as error:
         return False, str(error.code)
-    except (urllib.error.URLError, OSError, UnicodeError) as error:
+    except (urllib.error.URLError, OSError, UnicodeError, http.client.HTTPException) as error:
         return False, str(getattr(error, "reason", error))
 
 

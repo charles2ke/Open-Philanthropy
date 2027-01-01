@@ -37,7 +37,7 @@
   function finishCard(card, item, title, links) {
     var actions = element("p", "event-actions");
     links.forEach(function (link) { actions.appendChild(link); });
-    actions.appendChild(L.saveButton(card.id, title));
+    L.saveButton(card.id, title, actions);
     card.appendChild(actions);
     card.appendChild(L.provenance(item));
   }

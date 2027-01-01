@@ -207,6 +207,8 @@ class Builder:
                 location = [physical, virtual]
             else:
                 location = physical
+            names = [self.names[organisation] for organisation in item["organisations"]] or [item["organizer"]]
+            organizers = [{"@type": "Organization", "name": name} for name in names]
             graph.append({
                 "@type": "Event",
                 "name": item["title"],
@@ -215,7 +217,7 @@ class Builder:
                 "eventAttendanceMode": f"https://schema.org/{ATTENDANCE[item['mode']]}",
                 "location": location,
                 "description": item["description"],
-                "organizer": {"@type": "Organization", "name": item["organizer"]},
+                "organizer": organizers[0] if len(organizers) == 1 else organizers,
                 "url": item["url"],
             })
         content = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)

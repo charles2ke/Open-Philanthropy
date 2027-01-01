@@ -117,7 +117,7 @@
     reminder.download = event.id + ".ics";
     reminder.setAttribute("aria-label", "Add reminder: " + event.title);
     actions.appendChild(reminder);
-    actions.appendChild(Listings.saveButton("event-" + event.id, event.title));
+    Listings.saveButton("event-" + event.id, event.title, actions);
     card.appendChild(actions);
     card.appendChild(Listings.provenance({
       source: event.url,

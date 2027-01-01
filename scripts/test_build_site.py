@@ -87,9 +87,37 @@ class BuildSiteTests(unittest.TestCase):
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1)
         events = json.loads(block)["@graph"]
         self.assertTrue(events)
+        self.assertEqual(
+            [event["name"] for event in events],
+            [event["title"] for event in sorted(self.data["events"]["events"], key=lambda event: event["start"])],
+        )
         for event in events:
             self.assertEqual(event["@type"], "Event")
             self.assertLessEqual(event["startDate"], event["endDate"])
+
+    def test_structured_data_organizers_preserve_multiple_and_fallback_names(self):
+        first = self.data["events"]["events"][0]
+        first.update(title="Original multi-organizer event", organizer="Combined display name",
+                     organisations=["example-organisation", "expired-organisation"])
+        organisation = dict(self.data["organisations"]["organisations"][0],
+                            id="expired-organisation", name="Expired Organisation", expires="2026-12-28")
+        self.data["organisations"]["organisations"].append(organisation)
+        single = dict(first, id="single", title="Original single-organizer event",
+                      organizer="Original single name", organisations=["example-organisation"])
+        fallback = dict(first, id="fallback", title="Original fallback event",
+                        organizer="Original fallback name", organisations=[])
+        self.data["events"]["events"].extend([single, fallback])
+
+        block = build_site.Builder(self.data, TODAY).structured_data()
+        graph = json.loads(re.search(r">(.*?)</script>", block).group(1))["@graph"]
+
+        self.assertEqual([event["name"] for event in graph], [first["title"], single["title"], fallback["title"]])
+        self.assertEqual(graph[0]["organizer"], [
+            {"@type": "Organization", "name": "Example Organisation"},
+            {"@type": "Organization", "name": "Expired Organisation"},
+        ])
+        self.assertEqual(graph[1]["organizer"], {"@type": "Organization", "name": "Example Organisation"})
+        self.assertEqual(graph[2]["organizer"], {"@type": "Organization", "name": "Original fallback name"})
 
     def test_event_shows_inactive_organisations_as_text(self):
         event = self.data["events"]["events"][0]

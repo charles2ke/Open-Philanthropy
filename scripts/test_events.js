@@ -107,7 +107,7 @@ test("event cards retain inactive organisations as plain text", async () => {
       return link;
     },
     externalLink(url, label) { const link = node("a", label); link.href = url; return link; },
-    saveButton() { return node("button"); },
+    saveButton(_id, _title, actions) { actions.appendChild(node("button")); },
     provenance() { return node("p"); },
     labels() { return []; },
     setupFilters() {},

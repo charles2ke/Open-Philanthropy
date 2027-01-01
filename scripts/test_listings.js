@@ -86,7 +86,7 @@ test("directory search includes displayed commitment details and project updates
       t: (key, values) => key === "updates" ? "Reported impact (" + values.period + "): " : key,
       externalLink: (_url, label) => new Node("a", label),
       organisationLink: () => new Node("a"),
-      saveButton: () => new Node("button"),
+      saveButton: (_id, _title, actions) => { actions.appendChild(new Node("button")); },
       provenance: () => new Node("p"),
       parseDate: () => new Date("2099-01-01T00:00:00Z"),
       startOfToday: () => new Date("2026-01-01T00:00:00Z"),
@@ -153,6 +153,7 @@ test("worldwide listings match any location", () => {
   assert.ok(matches(item, { location: "brazil" }));
   assert.ok(!matches(item, { location: "kenya" }));
   assert.ok(matches({ ...item, location: "Worldwide" }, { location: "kenya" }));
+  assert.ok(matches({ ...item, location: " worldwide " }, { location: "kenya" }));
 });
 
 test("filter updates remove hidden listing hashes but preserve visible and other anchors", () => {
@@ -308,6 +309,7 @@ test("events match when any of their days are in the date range", () => {
   assert.ok(matches(item, { to: "2027-03-01" }));
   assert.ok(!matches(item, { from: "2027-03-06" }));
   assert.ok(!matches(item, { to: "2027-02-28" }));
+  assert.ok(!matches(item, { from: "2027-03-04", to: "2027-03-02" }));
 });
 
 test("bookmarks are saved, removed and safe when storage is blocked", () => {
@@ -322,4 +324,67 @@ test("bookmarks are saved, removed and safe when storage is blocked", () => {
   assert.equal(JSON.stringify(listings.readSaved()), '["event-b"]');
   assert.equal(load().setSaved("event-a", true), false);
   assert.equal(load().readSaved().length, 0);
+});
+
+test("save button reports blocked storage and recovers without changing state on failure", () => {
+  class Node {
+    constructor() {
+      this.attributes = {};
+      this.children = [];
+      this.listeners = {};
+      this.textContent = "";
+    }
+    appendChild(child) { this.children.push(child); child.parentNode = this; }
+    setAttribute(name, value) { this.attributes[name] = value; }
+    getAttribute(name) { return this.attributes[name]; }
+    addEventListener(name, listener) { this.listeners[name] = listener; }
+    dispatchEvent(event) { this.events.push(event); }
+  }
+  let blocked = true;
+  let saved = null;
+  const listings = load({
+    document: {
+      documentElement: { lang: "en" },
+      createElement: () => new Node()
+    },
+    localStorage: {
+      getItem: () => { if (blocked) throw new Error("blocked"); return saved; },
+      setItem: (_key, value) => { if (blocked) throw new Error("blocked"); saved = value; }
+    },
+    CustomEvent: class { constructor(type, options) { this.type = type; this.bubbles = options.bubbles; } }
+  });
+  const actions = new Node();
+  const button = listings.saveButton("event-a", "Event A", actions);
+  const error = actions.children[1];
+  button.events = [];
+  const click = () => button.listeners.click();
+
+  assert.equal(actions.children[0], button);
+  assert.equal(error.getAttribute("role"), "alert");
+  assert.equal(error.textContent, "");
+  assert.equal(error.parentNode, actions);
+  click();
+  assert.equal(button.getAttribute("aria-pressed"), "false");
+  assert.match(error.textContent, /could not update saved items/i);
+  assert.equal(button.events.length, 0);
+
+  blocked = false;
+  click();
+  assert.equal(button.getAttribute("aria-pressed"), "true");
+  assert.equal(error.textContent, "");
+  assert.equal(button.events.length, 1);
+  assert.equal(button.events[0].type, "savedchange");
+  assert.equal(button.events[0].bubbles, true);
+
+  blocked = true;
+  click();
+  assert.equal(button.getAttribute("aria-pressed"), "true");
+  assert.match(error.textContent, /could not update saved items/i);
+  assert.equal(button.events.length, 1);
+
+  blocked = false;
+  click();
+  assert.equal(button.getAttribute("aria-pressed"), "false");
+  assert.equal(error.textContent, "");
+  assert.equal(button.events.length, 2);
 });

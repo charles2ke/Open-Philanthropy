@@ -1,5 +1,6 @@
 import copy
 import datetime
+import http.client
 import json
 import re
 import sys
@@ -135,6 +136,34 @@ class CheckContentTests(unittest.TestCase):
         self.assertIn("https://example.org/café", report)
         self.assertIn("ordinal not in range", report)
         self.assertNotIn("https://example.net/", report)
+
+    def test_http_exception_does_not_abort_multi_link_report(self):
+        class Response:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                pass
+
+        def open_url(request, timeout):
+            if request.full_url == "https://bad.example.org/":
+                raise http.client.BadStatusLine("invalid response")
+            return Response()
+
+        links = {
+            "https://bad.example.org/": "events.json: original-event",
+            "https://good.example.org/": "organisations.json: example",
+        }
+        with mock.patch.object(check_content.check_events.urllib.request, "urlopen", side_effect=open_url) as urlopen:
+            broken = check_content.broken_links(links)
+
+        self.assertEqual({call.args[0].full_url for call in urlopen.call_args_list}, set(links))
+        self.assertEqual(broken, ["events.json: original-event: https://bad.example.org/ (invalid response)"])
+        report = check_content.report(self.data, TODAY, [], {}, broken)
+        self.assertIn(broken[0], report)
+        self.assertNotIn("https://good.example.org/", report)
 
     def test_pages_use_known_taxonomy_skills(self):
         taxonomy = check_content.load()["taxonomy"]

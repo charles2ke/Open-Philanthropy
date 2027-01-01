@@ -26,6 +26,7 @@ var Listings = (function () {
       remote: "Remote",
       results: "Showing {shown} of {total}",
       save: "Save",
+      saveFailed: "Could not update saved items. Check your browser's storage settings and try again.",
       source: "Source: ",
       updates: "Reported impact ({period}): ",
       vettedBy: "Vetted by ",
@@ -118,6 +119,7 @@ var Listings = (function () {
    * (YYYY-MM-DD, so they can be compared as text).
    */
   function matches(item, filters) {
+    if (filters.from && filters.to && filters.from > filters.to) return false;
     var text = normalise([item.text, item.mode && t(item.mode)].filter(Boolean).join(" "));
     var words = normalise(filters.q).split(/\s+/);
     if (!words.every(function (word) { return text.indexOf(word) !== -1; })) return false;
@@ -126,7 +128,7 @@ var Listings = (function () {
     if (filters.kind && item.kind !== filters.kind) return false;
     if (filters.commitment && item.commitment !== filters.commitment) return false;
     if (filters.mode && item.mode !== filters.mode && item.mode !== "hybrid") return false;
-    if (filters.location && item.location !== "Worldwide" &&
+    if (filters.location && normalise(item.location) !== normalise("Worldwide") &&
         normalise(item.location).indexOf(normalise(filters.location)) === -1) return false;
     if (filters.from && item.end < filters.from) return false;
     if (filters.to && item.start > filters.to) return false;
@@ -154,14 +156,22 @@ var Listings = (function () {
     }
   }
 
-  function saveButton(id, title) {
+  function saveButton(id, title, actions) {
     var button = element("button", "save-button", t("save"));
+    var error = element("span");
+    error.setAttribute("role", "alert");
     button.type = "button";
     button.appendChild(element("span", "visually-hidden", ": " + title));
     button.setAttribute("aria-pressed", String(readSaved().indexOf(id) !== -1));
+    actions.appendChild(button);
+    actions.appendChild(error);
     button.addEventListener("click", function () {
       var save = button.getAttribute("aria-pressed") !== "true";
-      if (!setSaved(id, save)) return;
+      if (!setSaved(id, save)) {
+        error.textContent = t("saveFailed");
+        return;
+      }
+      error.textContent = "";
       button.setAttribute("aria-pressed", String(save));
       button.dispatchEvent(new CustomEvent("savedchange", { bubbles: true }));
     });
