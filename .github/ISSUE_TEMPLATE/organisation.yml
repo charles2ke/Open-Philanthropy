@@ -1,0 +1,72 @@
+name: Suggest an organisation
+description: A nonprofit or institution for the directory.
+title: "Organisation: "
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Do not include personal contact details. A maintainer checks every suggestion before it is listed."
+  - type: input
+    id: name
+    attributes:
+      label: "Name"
+    validations:
+      required: true
+  - type: dropdown
+    id: causes
+    attributes:
+      label: "Causes"
+      multiple: true
+      options:
+        - Community and volunteering
+        - Arts and culture
+        - Disability and inclusion
+        - Education and research
+        - Environment
+        - Health
+        - Humanitarian aid and refugees
+        - Peace, justice and human rights
+        - Poverty and economic opportunity
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: "Country"
+      description: "Where it is based, or International."
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: "Website"
+      description: "A full https:// address."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: "One or two plain sentences."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source"
+      description: "An official https:// page that confirms these details."
+    validations:
+      required: true
+  - type: input
+    id: registration
+    attributes:
+      label: "Charity register entry"
+      description: "Link to its official register entry, if its country has one."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: "I checked these details on the organisation's own website."
+          required: true

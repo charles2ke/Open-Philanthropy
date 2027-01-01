@@ -1,0 +1,99 @@
+{
+  "taxonomy": {
+    "causes": [
+      { "id": "community", "label": "Community" }
+    ],
+    "skills": [
+      { "id": "research", "label": "Research" }
+    ]
+  },
+  "events": {
+    "lastReviewed": "2026-12-29",
+    "events": [
+      {
+        "id": "community-day",
+        "title": "Community Day",
+        "category": "Volunteering",
+        "start": "2027-01-10",
+        "location": "Worldwide",
+        "organizer": "Example Organisation",
+        "description": "A sample community event.",
+        "url": "https://example.org/events/community-day",
+        "added": "2026-12-29",
+        "causes": ["community"],
+        "mode": "remote",
+        "organisations": ["example-organisation"]
+      }
+    ]
+  },
+  "opportunities": {
+    "lastReviewed": "2026-12-29",
+    "opportunities": [
+      {
+        "id": "research-volunteer",
+        "kind": "Volunteering",
+        "title": "Research volunteer",
+        "organisation": "example-organisation",
+        "causes": ["community"],
+        "skills": ["research"],
+        "mode": "remote",
+        "location": "Worldwide",
+        "commitment": "flexible",
+        "commitmentDetail": "Choose your own hours.",
+        "requirements": "None.",
+        "description": "Help with sample research.",
+        "url": "https://example.org/opportunities/research",
+        "source": "https://example.org/opportunities/research",
+        "added": "2026-12-29",
+        "lastChecked": "2026-12-29",
+        "expires": "2027-06-29"
+      }
+    ]
+  },
+  "organisations": {
+    "lastReviewed": "2026-12-29",
+    "organisations": [
+      {
+        "id": "example-organisation",
+        "name": "Example Organisation",
+        "causes": ["community"],
+        "country": "International",
+        "website": "https://example.org/",
+        "description": "A sample organisation.",
+        "source": "https://example.org/",
+        "added": "2026-12-29",
+        "lastChecked": "2026-12-29",
+        "expires": "2027-12-29"
+      }
+    ]
+  },
+  "projects": {
+    "lastReviewed": "2026-12-29",
+    "projects": [
+      {
+        "id": "community-project",
+        "title": "Community project",
+        "organisation": "example-organisation",
+        "causes": ["community"],
+        "location": "Worldwide",
+        "description": "A sample project.",
+        "vettedBy": {
+          "name": "Example Evaluator",
+          "url": "https://example.org/evaluator"
+        },
+        "updates": [
+          {
+            "period": "2026",
+            "text": "The project is underway.",
+            "url": "https://example.org/project/update"
+          }
+        ],
+        "donateUrl": "https://example.org/donate",
+        "source": "https://example.org/project",
+        "added": "2026-12-29",
+        "lastChecked": "2026-12-29",
+        "expires": "2027-06-29"
+      }
+    ]
+  }
+}

@@ -8,25 +8,40 @@
       content="Explore nonprofit work, philanthropy, and volunteering programmes around the world with Open Philanthropy."
     >
     <title>Open Philanthropy — Make room for good</title>
+    <link rel="canonical" href="https://charles2ke.github.io/Open-Philanthropy/">
+    <link rel="alternate" type="application/atom+xml" title="New listings on Open Philanthropy" href="./feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Open Philanthropy — Make room for good">
+    <meta property="og:description" content="Explore nonprofit work, philanthropy, and volunteering programmes around the world with Open Philanthropy.">
+    <meta property="og:url" content="https://charles2ke.github.io/Open-Philanthropy/">
+    <meta property="og:image" content="https://charles2ke.github.io/Open-Philanthropy/social-card.png">
+    <meta property="og:image:alt" content="Open Philanthropy: Make room for good">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./styles.css">
+    <script src="./listings.js" defer></script>
     <script src="./events.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Open Philanthropy home">
         <span class="brand-mark" aria-hidden="true">O</span>
         <span>Open Philanthropy</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#focus">Our focus</a>
         <a href="#events">Events</a>
+        <a href="./opportunities.html">Opportunities</a>
+        <a href="./organisations.html">Organisations</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./safety.html">Safety</a>
         <a href="#heal">Heal</a>
         <a href="#about">About</a>
       </nav>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span aria-hidden="true">✳</span> Nonprofits · Giving · Volunteering</p>
@@ -37,7 +52,7 @@
           </p>
           <a class="button" href="#focus">Explore our focus <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-art" aria-label="Three ways to get involved: give, take part, and connect">
+        <div class="hero-art" role="img" aria-label="Three ways to get involved: give, take part, and connect">
           <div class="orbit orbit-one"></div>
           <div class="orbit orbit-two"></div>
           <div class="orbit orbit-three"></div>
@@ -59,18 +74,21 @@
             <span class="card-number">01</span>
             <h3>Nonprofits &amp; NGOs</h3>
             <p>Celebrate the organizations creating change in communities around the world.</p>
+            <p class="card-links"><a class="text-link" href="./organisations.html">Organisation directory</a></p>
             <span class="card-symbol" aria-hidden="true">↗</span>
           </article>
           <article class="focus-card">
             <span class="card-number">02</span>
             <h3>Philanthropy</h3>
             <p>Explore how thoughtful giving can help support work that matters.</p>
+            <p class="card-links"><a class="text-link" href="./projects.html">Vetted projects</a> <a class="text-link" href="./guides.html#giving-effectively">Giving guide</a></p>
             <span class="card-symbol" aria-hidden="true">✳</span>
           </article>
           <article class="focus-card">
             <span class="card-number">03</span>
             <h3>Volunteering</h3>
             <p>Make time, skills, and care part of the change you want to see.</p>
+            <p class="card-links"><a class="text-link" href="./opportunities.html">Find a role</a> <a class="text-link" href="./guides.html#volunteering-abroad">Go abroad safely</a></p>
             <span class="card-symbol" aria-hidden="true">♡</span>
           </article>
         </div>
@@ -86,9 +104,63 @@
           </p>
         </div>
         <div class="events-alert" id="events-alert" role="status" hidden></div>
-        <div class="events-grid" id="events-list" aria-live="polite">
+        <form class="filters" id="filters" role="search" aria-label="Filter events" hidden>
+          <div class="filter">
+            <label for="filter-q">Search</label>
+            <input id="filter-q" name="q" type="search">
+          </div>
+          <div class="filter">
+            <label for="filter-cause">Cause</label>
+            <select id="filter-cause" name="cause" data-options="causes">
+              <option value="">Any</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="filter-kind">Type</label>
+            <select id="filter-kind" name="kind">
+              <option value="">Any</option>
+              <option value="Nonprofit">Nonprofit</option>
+              <option value="Philanthropy">Philanthropy</option>
+              <option value="Volunteering">Volunteering</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="filter-mode">In person or remote</label>
+            <select id="filter-mode" name="mode">
+              <option value="">Any</option>
+              <option value="in-person">In person</option>
+              <option value="remote">Remote</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="filter-location">Location</label>
+            <input id="filter-location" name="location" type="text" aria-describedby="location-hint">
+            <small id="location-hint">Worldwide listings always show.</small>
+          </div>
+          <div class="filter">
+            <label for="filter-from">From</label>
+            <input id="filter-from" name="from" type="date">
+          </div>
+          <div class="filter">
+            <label for="filter-to">To</label>
+            <input id="filter-to" name="to" type="date">
+          </div>
+          <div class="filter filter-saved">
+            <input id="filter-saved" name="saved" type="checkbox" value="1">
+            <label for="filter-saved">Saved only</label>
+          </div>
+          <button class="filter-reset" type="reset">Clear filters</button>
+        </form>
+        <p class="filter-status" id="results" role="status" tabindex="-1" hidden></p>
+        <div class="events-grid" id="events-list">
+          <!-- build:events -->
           <p class="events-empty">Loading events…</p>
+          <!-- /build:events -->
         </div>
+        <details class="events-places" id="events-places" hidden>
+          <summary>In-person events by place</summary>
+          <ul></ul>
+        </details>
         <p class="events-reviewed" id="events-reviewed">Events are checked and updated every week.</p>
       </section>
 
@@ -149,6 +221,11 @@
         <span class="brand-mark" aria-hidden="true">O</span>
         <span>Open Philanthropy</span>
       </a>
+      <p class="footer-links">
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new/choose">Suggest a listing</a>
+        <a href="https://github.com/charles2ke/Open-Philanthropy/issues/new?template=report-listing.yml">Report a problem</a>
+        <a href="./feed.xml">Feed of new listings</a>
+      </p>
       <p>For a more generous world.</p>
     <p style="text-align:center;padding:12px"><a href="https://github.com/sponsors/charles2ke">❤️ Sponsor on GitHub</a></p></footer>
   </body>

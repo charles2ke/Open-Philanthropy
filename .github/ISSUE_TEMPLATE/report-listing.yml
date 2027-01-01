@@ -1,0 +1,33 @@
+name: Report a listing
+description: A listing that is wrong, unsafe or should be taken down.
+title: "Report: "
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Do not include personal contact details. A maintainer checks every suggestion before it is listed."
+  - type: input
+    id: listing
+    attributes:
+      label: "Listing"
+      description: "Its name, or a link to it."
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: "What is wrong?"
+      options:
+        - Wrong or out of date
+        - Broken link
+        - Possible scam or safety concern
+        - I represent the organisation and want it removed
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: "What should change, with a link that shows it if possible. Leave out personal information."
+    validations:
+      required: true

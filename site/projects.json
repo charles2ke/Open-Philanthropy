@@ -1,0 +1,101 @@
+{
+  "lastReviewed": "2026-12-29",
+  "projects": [
+    {
+      "id": "malaria-nets",
+      "title": "Nets to prevent malaria",
+      "organisation": "against-malaria-foundation",
+      "causes": ["health"],
+      "location": "Low- and middle-income countries",
+      "description": "Buys insecticide-treated nets, which partners distribute to households. Independent organisations check afterwards whether the nets are in use.",
+      "vettedBy": {
+        "name": "GiveWell",
+        "url": "https://www.givewell.org/charities/top-charities"
+      },
+      "updates": [
+        {
+          "period": "2022–2024",
+          "text": "GiveWell estimates the funding it directed to this programme saved a life for every $5,500 or so, on average.",
+          "url": "https://www.givewell.org/charities/top-charities"
+        }
+      ],
+      "donateUrl": "https://www.againstmalaria.com/Donation.aspx",
+      "source": "https://www.givewell.org/charities/amf",
+      "added": "2026-12-29",
+      "lastChecked": "2026-12-29",
+      "expires": "2027-06-29"
+    },
+    {
+      "id": "seasonal-malaria-medicine",
+      "title": "Seasonal medicine to prevent malaria",
+      "organisation": "malaria-consortium",
+      "causes": ["health"],
+      "location": "Africa",
+      "description": "Gives young children preventive antimalarial medicine every 28 days during the peak malaria season.",
+      "vettedBy": {
+        "name": "GiveWell",
+        "url": "https://www.givewell.org/charities/top-charities"
+      },
+      "updates": [
+        {
+          "period": "2025",
+          "text": "Malaria Consortium reports reaching more than 23.5 million children in seven countries.",
+          "url": "https://www.malariaconsortium.org/implementation/seasonal-malaria-chemoprevention-smc"
+        }
+      ],
+      "donateUrl": "https://www.malariaconsortium.org/as-an-individual-support-us/donate-now",
+      "source": "https://www.malariaconsortium.org/implementation/seasonal-malaria-chemoprevention-smc",
+      "added": "2026-12-29",
+      "lastChecked": "2026-12-29",
+      "expires": "2027-06-29"
+    },
+    {
+      "id": "vitamin-a",
+      "title": "Vitamin A supplements for children",
+      "organisation": "helen-keller-intl",
+      "causes": ["health"],
+      "location": "Africa",
+      "description": "Provides vitamin A twice a year to young children to help protect their sight and lives.",
+      "vettedBy": {
+        "name": "GiveWell",
+        "url": "https://www.givewell.org/charities/top-charities"
+      },
+      "updates": [
+        {
+          "period": "2025",
+          "text": "Helen Keller Intl reports distributing more than 94.4 million vitamin A capsules.",
+          "url": "https://helenkellerintl.org/combatting-vitamin-a-deficiencies/"
+        }
+      ],
+      "donateUrl": "https://helenkellerintl.org/more-ways-to-give/",
+      "source": "https://helenkellerintl.org/combatting-vitamin-a-deficiencies/",
+      "added": "2026-12-29",
+      "lastChecked": "2026-12-29",
+      "expires": "2027-06-29"
+    },
+    {
+      "id": "vaccination-incentives",
+      "title": "Cash incentives for childhood vaccination",
+      "organisation": "new-incentives",
+      "causes": ["health"],
+      "location": "Nigeria",
+      "description": "Gives caregivers a small cash incentive at government clinics after their children are vaccinated.",
+      "vettedBy": {
+        "name": "GiveWell",
+        "url": "https://www.givewell.org/charities/top-charities"
+      },
+      "updates": [
+        {
+          "period": "Total to December 2026",
+          "text": "New Incentives reports enrolling more than 8.1 million infants.",
+          "url": "https://www.newincentives.org/"
+        }
+      ],
+      "donateUrl": "https://www.newincentives.org/",
+      "source": "https://www.newincentives.org/",
+      "added": "2026-12-29",
+      "lastChecked": "2026-12-29",
+      "expires": "2027-06-29"
+    }
+  ]
+}

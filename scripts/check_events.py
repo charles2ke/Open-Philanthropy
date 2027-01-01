@@ -8,6 +8,7 @@ status 1 if the data is invalid.
 
 import argparse
 import datetime
+import http.client
 import json
 import re
 import sys
@@ -74,13 +75,13 @@ def ended_events(data, today):
 
 
 def check_link(url, timeout=15):
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Open Philanthropy events check)"})
     try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Open Philanthropy events check)"})
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return response.status < 400, str(response.status)
     except urllib.error.HTTPError as error:
         return False, str(error.code)
-    except (urllib.error.URLError, OSError) as error:
+    except (urllib.error.URLError, OSError, UnicodeError, http.client.HTTPException) as error:
         return False, str(getattr(error, "reason", error))
 
 

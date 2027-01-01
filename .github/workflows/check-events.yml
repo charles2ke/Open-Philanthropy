@@ -1,12 +1,14 @@
-name: Weekly events check
+name: Weekly listings check
 
 on:
   schedule:
     - cron: "0 8 * * 1"
   pull_request:
     paths:
-      - site/events.json
+      - site/**
       - scripts/**
+      - .github/ISSUE_TEMPLATE/**
+      - .github/workflows/check-events.yml
   workflow_dispatch:
 
 permissions:
@@ -23,23 +25,25 @@ jobs:
         uses: actions/checkout@v4.2.2
       - name: Run tests
         id: tests
-        run: python3 -m unittest discover -s scripts
-      - name: Check events
+        run: |
+          python3 -m unittest discover -s scripts
+          node --test scripts/test_events.js scripts/test_listings.js
+      - name: Check listings and links
         if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
         run: |
           set +e
-          python3 scripts/check_events.py --check-links > events-report.md
+          python3 scripts/check_content.py --check-links > listings-report.md
           status=$?
-          cat events-report.md >> "$GITHUB_STEP_SUMMARY"
-          cat events-report.md
+          cat listings-report.md >> "$GITHUB_STEP_SUMMARY"
+          cat listings-report.md
           exit $status
       - name: Open weekly review issue
         if: github.event_name != 'pull_request' && always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -f events-report.md || exit 0
+          test -f listings-report.md || exit 0
           gh issue create \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Weekly events review: $(date -u +%Y-%m-%d)" \
-            --body-file events-report.md
+            --title "Weekly listings review: $(date -u +%Y-%m-%d)" \
+            --body-file listings-report.md

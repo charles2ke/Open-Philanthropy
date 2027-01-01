@@ -1,8 +1,13 @@
 import datetime
+import http.client
+import io
 import json
 import sys
 import unittest
+import urllib.error
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -90,6 +95,41 @@ class ValidateTests(unittest.TestCase):
         }
         ended = check_events.ended_events(data, datetime.date(2026, 12, 18))
         self.assertEqual([event["id"] for event in ended], ["past"])
+
+    def test_http_exceptions_are_reported_per_event_and_other_links_are_checked(self):
+        events = [
+            make_event(id="bad", title="Original bad event", url="https://bad.example.org/"),
+            make_event(id="good", title="Original good event", url="https://good.example.org/"),
+            make_event(id="missing", title="Original missing event", url="https://missing.example.org/"),
+        ]
+        data = {"lastReviewed": "2026-12-18", "events": events}
+
+        class Response:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                pass
+
+        def open_url(request, timeout):
+            if request.full_url == events[0]["url"]:
+                raise http.client.IncompleteRead(b"partial")
+            if request.full_url == events[2]["url"]:
+                raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+            return Response()
+
+        output = io.StringIO()
+        with mock.patch.object(Path, "read_text", return_value=json.dumps(data)), \
+                mock.patch.object(check_events.urllib.request, "urlopen", side_effect=open_url) as urlopen, \
+                redirect_stdout(output):
+            self.assertEqual(check_events.main(["--check-links", "--today", "2026-12-18"]), 0)
+
+        self.assertEqual([call.args[0].full_url for call in urlopen.call_args_list], [event["url"] for event in events])
+        self.assertIn("Original bad event: https://bad.example.org/ (IncompleteRead", output.getvalue())
+        self.assertIn("Original missing event: https://missing.example.org/ (404)", output.getvalue())
+        self.assertNotIn("Original good event", output.getvalue())
 
 
 if __name__ == "__main__":

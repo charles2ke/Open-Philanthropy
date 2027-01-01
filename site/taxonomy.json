@@ -1,0 +1,24 @@
+{
+  "causes": [
+    { "id": "community", "label": "Community and volunteering" },
+    { "id": "culture", "label": "Arts and culture" },
+    { "id": "disability", "label": "Disability and inclusion" },
+    { "id": "education", "label": "Education and research" },
+    { "id": "environment", "label": "Environment" },
+    { "id": "health", "label": "Health" },
+    { "id": "humanitarian", "label": "Humanitarian aid and refugees" },
+    { "id": "justice", "label": "Peace, justice and human rights" },
+    { "id": "poverty", "label": "Poverty and economic opportunity" }
+  ],
+  "skills": [
+    { "id": "none", "label": "No specific skills needed" },
+    { "id": "business", "label": "Business, finance and marketing" },
+    { "id": "design", "label": "Design and media" },
+    { "id": "languages", "label": "Languages and translation" },
+    { "id": "mapping", "label": "Maps and geographic data" },
+    { "id": "people", "label": "Working with people" },
+    { "id": "research", "label": "Research and analysis" },
+    { "id": "technology", "label": "Technology and data" },
+    { "id": "writing", "label": "Writing, editing and proofreading" }
+  ]
+}

@@ -1,0 +1,142 @@
+name: Suggest a volunteering role, internship or job
+description: An open role that people can apply for.
+title: "Opportunity: "
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Do not include personal contact details. A maintainer checks every suggestion before it is listed."
+  - type: input
+    id: title
+    attributes:
+      label: "Role"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "Type"
+      options:
+        - Volunteering
+        - Internship
+        - Job
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: "Organisation"
+    validations:
+      required: true
+  - type: dropdown
+    id: causes
+    attributes:
+      label: "Causes"
+      multiple: true
+      options:
+        - Community and volunteering
+        - Arts and culture
+        - Disability and inclusion
+        - Education and research
+        - Environment
+        - Health
+        - Humanitarian aid and refugees
+        - Peace, justice and human rights
+        - Poverty and economic opportunity
+    validations:
+      required: true
+  - type: dropdown
+    id: skills
+    attributes:
+      label: "Skills"
+      multiple: true
+      options:
+        - No specific skills needed
+        - Business, finance and marketing
+        - Design and media
+        - Languages and translation
+        - Maps and geographic data
+        - Working with people
+        - Research and analysis
+        - Technology and data
+        - Writing, editing and proofreading
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "In person or remote"
+      options:
+        - In person
+        - Remote
+        - In person or online
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "Location"
+      description: "City and country, or Worldwide."
+    validations:
+      required: true
+  - type: dropdown
+    id: commitment
+    attributes:
+      label: "Time commitment"
+      options:
+        - Flexible
+        - Weekly
+        - Full time
+        - Varies
+    validations:
+      required: true
+  - type: input
+    id: commitment-detail
+    attributes:
+      label: "Time commitment in detail"
+      description: "For example: 2 hours a week for 3 months."
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: "Requirements and costs"
+      description: "Age limits, checks, pay, and any costs the person must cover."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: "One or two plain sentences."
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "Page to apply"
+      description: "A full https:// address."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source"
+      description: "An official https:// page that confirms these details."
+    validations:
+      required: true
+  - type: input
+    id: closes
+    attributes:
+      label: "Closing date"
+      description: "YYYY-MM-DD. Leave empty if it stays open."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: "I checked these details on the organisation's own website."
+          required: true
+        - label: "Nobody has to pay to apply or to get a place."
+          required: true

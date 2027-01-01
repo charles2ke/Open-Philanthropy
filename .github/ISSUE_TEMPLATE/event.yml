@@ -1,0 +1,98 @@
+name: Suggest an event
+description: A dated nonprofit, philanthropy or volunteering event.
+title: "Event: "
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Do not include personal contact details. A maintainer checks every suggestion before it is listed."
+  - type: input
+    id: title
+    attributes:
+      label: "Event name"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Category"
+      options:
+        - Nonprofit
+        - Philanthropy
+        - Volunteering
+    validations:
+      required: true
+  - type: dropdown
+    id: causes
+    attributes:
+      label: "Causes"
+      multiple: true
+      options:
+        - Community and volunteering
+        - Arts and culture
+        - Disability and inclusion
+        - Education and research
+        - Environment
+        - Health
+        - Humanitarian aid and refugees
+        - Peace, justice and human rights
+        - Poverty and economic opportunity
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: "Start date"
+      description: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: input
+    id: end
+    attributes:
+      label: "End date"
+      description: "YYYY-MM-DD, if it lasts more than one day."
+    validations:
+      required: false
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "In person or remote"
+      options:
+        - In person
+        - Remote
+        - In person or online
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "Location"
+      description: "City and country, or Worldwide."
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: "Organisation"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: "One or two plain sentences."
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "Event page"
+      description: "A full https:// address."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: "I checked these details on the organisation's own website."
+          required: true
